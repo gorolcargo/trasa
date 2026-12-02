@@ -58,6 +58,11 @@ th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-
 th{font-weight:600;color:var(--mute)}
 td a{color:var(--acc)}
 .alert{background:rgba(232,70,28,.12);border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-weight:600}.alert.ok{background:transparent;border-color:var(--line);color:var(--mute);font-weight:400;font-size:14px}
+.more{width:100%;margin-top:10px;background:transparent;border:0;color:var(--mute);text-decoration:underline}
+.ops{display:grid;gap:8px;margin-top:4px}.ops button{text-align:left;border-color:var(--line)}
+.pvi{width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:8px}
+textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;min-height:90px}
+button.alert{width:100%;text-align:left;color:var(--ink)}
 .hide{display:none!important}
 </style>
 </head>
@@ -79,16 +84,25 @@ td a{color:var(--acc)}
     <h2>Wszystkie wpisy</h2>
     <div class="row2"><input type="month" id="amies" aria-label="Miesiąc"><select id="akier" aria-label="Kierowca"><option value="">Wszyscy</option></select></div>
     <p class="msg" id="asum"></p>
-    <div class="scroll"><table><thead><tr><th>Data</th><th>Kierowca</th><th>Firma</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Data</th><th>Kierowca</th><th>Firma</th><th>Auto</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
     <p style="margin-top:24px"><button class="out" id="wyloguj2">Wyloguj</button></p>
   </section>
 
   <section id="app" class="hide">
     <div id="karta"></div>
+    <div id="braki"></div>
+    <div id="autoDnia"></div>
     <div style="margin:14px 0 6px"><input type="date" id="dzien" aria-label="Dzień"></div>
     <div class="day" id="day"></div>
     <button class="abs" id="absBtn">Wolne / L4 / urlop</button>
-    <button class="abs" id="kartaBtn">Sczytałem kartę kierowcy</button>
+    <button class="more" id="inneBtn" aria-expanded="false">Inne operacje ▾</button>
+    <div id="inne" class="ops hide">
+      <button data-op="auto">Jadę innym autem</button>
+      <button data-op="tank_poza">Tankowanie poza flotą (faktura)</button>
+      <button data-op="wydatek">Inny wydatek w trasie</button>
+      <button data-op="problem">Zgłoś problem / szkodę</button>
+      <button id="kartaBtn">Sczytałem kartę kierowcy</button>
+    </div>
     <h2>Ten miesiąc</h2>
     <div class="list" id="mies"><div class="empty">Wczytuję…</div></div>
     <p style="margin-top:24px"><button class="out" id="wyloguj">Wyloguj</button></p>
@@ -109,7 +123,8 @@ var IC={
  tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
  kolko2:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h2.5a1.5 1.5 0 010 3H9v4h4"/></svg>',
  koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
-var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka"};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda"};
+var AUTA=["GDA6338A","CRAVN86","CRA7A48","CRAXR43"];
 var PIN=null,me=null,wpisy=[],mies="",pending=null;
 
 var API="https://script.google.com/macros/s/AKfycbwypw2KeZpuIawg72UCeRDqid28Uhme8fdixui3jo0Rvuzg_R7AjEB_buo1YbbSDScn/exec";
@@ -143,14 +158,14 @@ function loadAdm(){$("asum").textContent="Wczytuję…";run("wszystkie",[PIN,$("
   function(e){$("asum").textContent="Błąd: "+e})}
 function renderAdm(){var k=$("akier").value;
   var r=adm.filter(function(w){return!k||w.kierowca===k}).sort(function(a,b){return(a.data+a.kierowca+a.zapisano).localeCompare(b.data+b.kierowca+b.zapisano)});
-  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.firma)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="6" class="empty">Brak wpisów.</td></tr>';
+  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.firma)+'</td><td>'+esc(w.auto)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">Brak wpisów.</td></tr>';
   var t=r.filter(function(w){return w.typ==="trasowka"});
   $("asum").textContent=t.length+" trasówek (w tym "+t.filter(function(w){return w.kolko>1}).length+" drugich kółek), "+r.filter(function(w){return w.typ==="tank"}).length+" tankowań, "+r.filter(function(w){return w.typ==="nieob"}).length+" nieobecności.";}
 $("amies").onchange=loadAdm;$("akier").onchange=renderAdm;
 
 function load(){
   mies=$("dzien").value.slice(0,7);
-  run("wpisy",[PIN,mies],function(l){wpisy=l||[];renderDay();renderMies()},function(e){$("mies").innerHTML='<div class="empty">Nie mogę wczytać wpisów: '+esc(e)+'</div>'});
+  run("wpisy",[PIN,mies],function(l){wpisy=l||[];renderDay();renderMies();renderBraki()},function(e){$("mies").innerHTML='<div class="empty">Nie mogę wczytać wpisów: '+esc(e)+'</div>'});
 }
 $("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else{renderDay();renderMies()}};
 function dayEntries(){var d=$("dzien").value;return wpisy.filter(function(w){return w.data===d})}
@@ -163,6 +178,7 @@ function renderDay(){
    {typ:"kolko2",done:tr2.length>0,sub:tr2.length?tr2.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Jedziesz drugie kółko? Zrób zdjęcie drugiej trasówki"},
    {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return t.km+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
    {typ:"koniec",done:!!ko,sub:ko?ko.km+" km"+(st?" · dziś "+(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
+  renderAuto();
   $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
    steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
 }
@@ -176,6 +192,9 @@ $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pendin
 function opis(w){
   if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
   if(w.typ==="karta")return"karta kierowcy sczytana";
+  if(w.typ==="auto")return"jedzie autem "+w.auto;
+  if(w.typ==="tank_poza")return[w.km?w.km+" km":"",w.litry?w.litry+" l":"",w.kwota?w.kwota+" zł":"",w.opis].filter(Boolean).join(" · ");
+  if(w.typ==="wydatek"||w.typ==="problem")return[w.opis,w.kwota?w.kwota+" zł":""].filter(Boolean).join(" · ");
   if(w.typ==="nieob")return w.rodzaj+": "+w.od+" – "+w["do"]+(w.uwagi?" · "+w.uwagi:"");
   return w.km+" km"+(w.litry?" · "+w.litry+" l":"");
 }
@@ -198,6 +217,7 @@ function shrink(file,cb){
 }
 $("cam").onchange=function(){
   var f=$("cam").files[0];if(!f||!pending)return;
+  if(pending.inline){shrink(f,function(d){if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
   openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');
   shrink(f,function(d){if(!d){$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
     pending.foto=d;$("pv").src=d;formFor(pending.typ)});
@@ -206,7 +226,7 @@ function formFor(typ){
   var h;
   if(typ==="trasowka"||typ==="kolko2"){
     h='<div class="f"><label for="ftr">Nr trasówki (TR…) – opcjonalnie</label><input id="ftr" autocapitalize="characters"></div>'+
-      '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option><option>Mieszany</option></select></div>';
+      '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option></select></div>';
   }else{
     h='<div class="f"><label for="fkm">Przebieg z licznika (km)</label><input id="fkm" inputmode="numeric"></div>'+
       (typ==="tank"?'<div class="f"><label for="flit">Litry (opcjonalnie)</label><input id="flit" inputmode="decimal"></div>':"");
@@ -216,7 +236,7 @@ function formFor(typ){
 }
 function save(typ){
   var b=$("zap"),fm=$("fmsg");b.disabled=true;
-  var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,foto:pending.foto?pending.foto.split(",")[1]:""};
+  var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:""};
   if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1}
   else{w.km=String($("fkm").value).replace(/\D/g,"");
     if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}
@@ -240,7 +260,7 @@ $("absBtn").onclick=function(){
 function dni(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)}
 function plus(d,n){var x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
 function renderKarta(){var el=$("karta");if(!me)return;
-  if(!me.karta){el.innerHTML='<div class="alert">Oznacz poniżej, kiedy ostatnio sczytałeś kartę kierowcy – po 28 dniach przypomnę o kolejnym sczytaniu.</div>';return}
+  if(!me.karta){el.innerHTML='<div class="alert">W „Inne operacje” oznacz, kiedy ostatnio sczytałeś kartę kierowcy – po 28 dniach przypomnę o kolejnym sczytaniu.</div>';return}
   var n=dni(me.karta,today());
   el.innerHTML=n>=28?'<div class="alert">Sczytaj kartę kierowcy! Ostatnio: '+esc(me.karta)+' ('+n+' dni temu).</div>':'<div class="alert ok">Karta sczytana '+esc(me.karta)+'. Następne sczytanie najpóźniej '+plus(me.karta,28)+'.</div>'}
 $("kartaBtn").onclick=function(){
@@ -249,6 +269,38 @@ $("kartaBtn").onclick=function(){
   $("anul").onclick=closeSheet;
   $("zap").onclick=function(){var d=$("kd").value;if(!d){msg($("fmsg"),"Podaj datę.",1);return}$("zap").disabled=true;
     run("zapisz",[PIN,{typ:"karta",data:d}],function(){if(!me.karta||d>me.karta)me.karta=d;renderKarta();closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+};
+function curAuto(){var a=dayEntries().filter(function(w){return w.typ==="auto"});return a.length?a[a.length-1].auto:me.auto}
+function renderAuto(){var a=curAuto();$("autoDnia").innerHTML=a!==me.auto?'<div class="alert ok">Dziś jedziesz autem <b>'+esc(a)+'</b> (zmiana w „Inne operacje”).</div>':""}
+function poprzedniDzien(){var x=new Date();do{x.setDate(x.getDate()-1)}while(x.getDay()===0||x.getDay()===6);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function renderBraki(){var el=$("braki");el.innerHTML="";var d=poprzedniDzien();
+  if(d.slice(0,7)!==mies)return;
+  if(!wpisy.some(function(w){return w.data<d}))return;
+  if(wpisy.some(function(w){return w.typ==="nieob"&&w.od<=d&&w["do"]>=d}))return;
+  var de=wpisy.filter(function(w){return w.data===d}),m=[];
+  if(!de.some(function(w){return w.typ==="start"}))m.push("licznika na start");
+  if(!de.some(function(w){return w.typ==="trasowka"}))m.push("trasówki");
+  if(!de.some(function(w){return w.typ==="koniec"}))m.push("licznika na koniec");
+  if(!m.length)return;
+  el.innerHTML='<button class="alert" id="brakBtn">'+esc(d)+': brakuje '+esc(m.join(", "))+'. Kliknij, żeby uzupełnić (albo zaznacz wolne).</button>';
+  $("brakBtn").onclick=function(){$("dzien").value=d;renderDay();window.scrollTo(0,0)}}
+$("inneBtn").onclick=function(){var o=$("inne").classList.toggle("hide");this.setAttribute("aria-expanded",String(!o));this.textContent=o?"Inne operacje ▾":"Inne operacje ▴"};
+$("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;var op=b.dataset.op;pending={typ:op,inline:true};
+  var foto='<button id="ifoto">'+(op==="tank_poza"?"Zdjęcie faktury":"Dodaj zdjęcie (np. faktury)")+'</button><img id="pvi" class="pvi hide" alt="Podgląd zdjęcia">';
+  var h='<h2 style="margin-top:0">'+NAZWA[op]+'</h2><p class="msg">Dzień: '+esc($("dzien").value)+'</p>';
+  if(op==="auto"){h+='<div class="f"><label for="oauto">Którym autem jedziesz</label><select id="oauto">'+AUTA.map(function(a){return'<option'+(a===curAuto()?" selected":"")+'>'+a+'</option>'}).join("")+'<option value="">Inne auto…</option></select></div><div class="f hide" id="oinnew"><label for="oinne">Numer rejestracyjny</label><input id="oinne" autocapitalize="characters"></div>'}
+  else if(op==="tank_poza"){h+=foto+'<div class="row2"><div class="f"><label for="okm">Przebieg (km)</label><input id="okm" inputmode="numeric"></div><div class="f"><label for="olit">Litry</label><input id="olit" inputmode="decimal"></div></div><div class="row2"><div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div><div class="f"><label for="oop">Stacja / uwagi</label><input id="oop"></div></div>'}
+  else{h+='<div class="f"><label for="oop">'+(op==="problem"?"Co się stało":"Za co (np. myjnia, parking, żarówka)")+'</label><textarea id="oop"></textarea></div>'+(op==="wydatek"?'<div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div>':"")+foto}
+  openSheet(h+'<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
+  if($("ifoto"))$("ifoto").onclick=function(){$("cam").value="";$("cam").click()};
+  if($("oauto"))$("oauto").onchange=function(){$("oinnew").classList.toggle("hide",this.value!=="")};
+  $("anul").onclick=closeSheet;
+  $("zap").onclick=function(){var fm=$("fmsg"),w={typ:op,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:""};
+    if(op==="auto"){w.auto=($("oauto").value||$("oinne").value).trim().toUpperCase().replace(/\s+/g,"");if(!w.auto){msg(fm,"Wpisz numer rejestracyjny.",1);return}}
+    else if(op==="tank_poza"){if(!pending.foto){msg(fm,"Zrób zdjęcie faktury.",1);return}w.km=String($("okm").value).replace(/\D/g,"");w.litry=$("olit").value;w.kwota=$("okw").value;w.opis=$("oop").value;if(!w.km||!w.litry){msg(fm,"Wpisz przebieg i litry.",1);return}}
+    else{w.opis=$("oop").value.trim();if(op==="wydatek")w.kwota=$("okw").value;if(!w.opis){msg(fm,"Opisz krótko.",1);return}}
+    $("zap").disabled=true;msg(fm,"Wysyłam…");
+    run("zapisz",[PIN,w],function(){closeSheet();load()},function(e){msg(fm,"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function openSheet(h){$("panel").innerHTML=h;$("sheet").classList.add("on")}
 function closeSheet(){$("sheet").classList.remove("on");pending=null}

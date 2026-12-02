@@ -161,7 +161,12 @@ function renderDay(){
   $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
    steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
 }
-$("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};$("cam").value="";$("cam").click()};
+$("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};
+  if(pending.typ==="trasowka"){$("cam").value="";$("cam").click();return}
+  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><div class="acts"><button class="pri" id="zfoto">Zrób zdjęcie</button><button id="zrecz">Wpisz ręcznie</button></div><div id="form"></div>');
+  $("zfoto").onclick=function(){$("cam").value="";$("cam").click()};
+  $("zrecz").onclick=function(){pending.foto=null;formFor(pending.typ);setTimeout(function(){$("fkm").focus()},50)};
+};
 
 function opis(w){
   if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
@@ -207,7 +212,7 @@ function formFor(typ){
 }
 function save(typ){
   var b=$("zap"),fm=$("fmsg");b.disabled=true;
-  var w={typ:typ,data:$("dzien").value,foto:pending.foto.split(",")[1]};
+  var w={typ:typ,data:$("dzien").value,foto:pending.foto?pending.foto.split(",")[1]:""};
   if(typ==="trasowka"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=$("fkol").value}
   else{w.km=String($("fkm").value).replace(/\D/g,"");
     if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}

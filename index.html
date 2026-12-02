@@ -107,8 +107,9 @@ var IC={
  start:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5h8"/></svg>',
  trasowka:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>',
  tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
+ kolko2:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h2.5a1.5 1.5 0 010 3H9v4h4"/></svg>',
  koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
-var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty"};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka"};
 var PIN=null,me=null,wpisy=[],mies="",pending=null;
 
 var API="https://script.google.com/macros/s/AKfycbwypw2KeZpuIawg72UCeRDqid28Uhme8fdixui3jo0Rvuzg_R7AjEB_buo1YbbSDScn/exec";
@@ -155,17 +156,18 @@ $("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else
 function dayEntries(){var d=$("dzien").value;return wpisy.filter(function(w){return w.data===d})}
 function renderDay(){
   var de=dayEntries();function by(t){return de.filter(function(w){return w.typ===t})}
-  var tr=by("trasowka"),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=by("nieob");
+  var tr=by("trasowka"),tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2}),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=by("nieob");
   var steps=[
    {typ:"start",done:!!st,sub:st?st.km+" km":"Zdjęcie licznika przed wyjazdem"},
-   {typ:"trasowka",done:tr.length>0,sub:tr.length?tr.map(function(t){return(t.kolko>1?"2. kółko: ":"")+(t.nr_tr||"zdjęcie")}).join(" · ")+" — dodaj kolejną":"Zdjęcie trasówki (Zbiorczy List Przewozowy)"},
+   {typ:"trasowka",done:tr1.length>0,sub:tr1.length?tr1.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Zdjęcie trasówki – 1. kółko"},
+   {typ:"kolko2",done:tr2.length>0,sub:tr2.length?tr2.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Jedziesz drugie kółko? Zrób zdjęcie drugiej trasówki"},
    {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return t.km+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
    {typ:"koniec",done:!!ko,sub:ko?ko.km+" km"+(st?" · dziś "+(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
   $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
    steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
 }
 $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};
-  if(pending.typ==="trasowka"){$("cam").value="";$("cam").click();return}
+  if(pending.typ==="trasowka"||pending.typ==="kolko2"){$("cam").value="";$("cam").click();return}
   openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><div class="acts"><button class="pri" id="zfoto">Zrób zdjęcie</button><button id="zrecz">Wpisz ręcznie</button></div><div id="form"></div>');
   $("zfoto").onclick=function(){$("cam").value="";$("cam").click()};
   $("zrecz").onclick=function(){pending.foto=null;formFor(pending.typ);setTimeout(function(){$("fkm").focus()},50)};
@@ -202,11 +204,9 @@ $("cam").onchange=function(){
 };
 function formFor(typ){
   var h;
-  if(typ==="trasowka"){
-    var kol=dayEntries().filter(function(w){return w.typ==="trasowka"}).length+1;
+  if(typ==="trasowka"||typ==="kolko2"){
     h='<div class="f"><label for="ftr">Nr trasówki (TR…) – opcjonalnie</label><input id="ftr" autocapitalize="characters"></div>'+
-      '<div class="row2"><div class="f"><label for="fprz">Typ</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option><option>Mieszany</option></select></div>'+
-      '<div class="f"><label for="fkol">Kółko</label><select id="fkol"><option value="1"'+(kol===1?" selected":"")+'>1. kółko</option><option value="2"'+(kol>1?" selected":"")+'>2. kółko</option></select></div></div>';
+      '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option><option>Mieszany</option></select></div>';
   }else{
     h='<div class="f"><label for="fkm">Przebieg z licznika (km)</label><input id="fkm" inputmode="numeric"></div>'+
       (typ==="tank"?'<div class="f"><label for="flit">Litry (opcjonalnie)</label><input id="flit" inputmode="decimal"></div>':"");
@@ -216,8 +216,8 @@ function formFor(typ){
 }
 function save(typ){
   var b=$("zap"),fm=$("fmsg");b.disabled=true;
-  var w={typ:typ,data:$("dzien").value,foto:pending.foto?pending.foto.split(",")[1]:""};
-  if(typ==="trasowka"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=$("fkol").value}
+  var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,foto:pending.foto?pending.foto.split(",")[1]:""};
+  if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1}
   else{w.km=String($("fkm").value).replace(/\D/g,"");
     if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}
     if(typ==="tank")w.litry=$("flit").value;

@@ -101,6 +101,7 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
       <button data-op="tank_poza">Tankowanie poza flotą (faktura)</button>
       <button data-op="wydatek">Inny wydatek w trasie</button>
       <button data-op="problem">Zgłoś problem / szkodę</button>
+      <button data-op="uwagi">Uwagi / dodatkowe informacje</button>
       <button id="kartaBtn">Sczytałem kartę kierowcy</button>
     </div>
     <h2>Ten miesiąc</h2>
@@ -123,7 +124,7 @@ var IC={
  tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
  kolko2:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h2.5a1.5 1.5 0 010 3H9v4h4"/></svg>',
  koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
-var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda"};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda",uwagi:"Uwagi"};
 var AUTA=["GDA6338A","CRAVN86","CRA7A48","CRAXR43"];
 var PIN=null,me=null,wpisy=[],mies="",pending=null;
 
@@ -194,7 +195,7 @@ function opis(w){
   if(w.typ==="karta")return"karta kierowcy sczytana";
   if(w.typ==="auto")return"jedzie autem "+w.auto;
   if(w.typ==="tank_poza")return[w.km?w.km+" km":"",w.litry?w.litry+" l":"",w.kwota?w.kwota+" zł":"",w.opis].filter(Boolean).join(" · ");
-  if(w.typ==="wydatek"||w.typ==="problem")return[w.opis,w.kwota?w.kwota+" zł":""].filter(Boolean).join(" · ");
+  if(w.typ==="wydatek"||w.typ==="problem"||w.typ==="uwagi")return[w.opis,w.kwota?w.kwota+" zł":""].filter(Boolean).join(" · ");
   if(w.typ==="nieob")return w.rodzaj+": "+w.od+" – "+w["do"]+(w.uwagi?" · "+w.uwagi:"");
   return w.km+" km"+(w.litry?" · "+w.litry+" l":"");
 }
@@ -286,11 +287,11 @@ function renderBraki(){var el=$("braki");el.innerHTML="";var d=poprzedniDzien();
   $("brakBtn").onclick=function(){$("dzien").value=d;renderDay();window.scrollTo(0,0)}}
 $("inneBtn").onclick=function(){var o=$("inne").classList.toggle("hide");this.setAttribute("aria-expanded",String(!o));this.textContent=o?"Inne operacje ▾":"Inne operacje ▴"};
 $("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;var op=b.dataset.op;pending={typ:op,inline:true};
-  var foto='<button id="ifoto">'+(op==="tank_poza"?"Zdjęcie faktury":"Dodaj zdjęcie (np. faktury)")+'</button><img id="pvi" class="pvi hide" alt="Podgląd zdjęcia">';
+  var foto='<button id="ifoto">'+(op==="tank_poza"?"Zdjęcie faktury":op==="wydatek"?"Dodaj zdjęcie (np. faktury)":"Dodaj zdjęcie")+'</button><img id="pvi" class="pvi hide" alt="Podgląd zdjęcia">';
   var h='<h2 style="margin-top:0">'+NAZWA[op]+'</h2><p class="msg">Dzień: '+esc($("dzien").value)+'</p>';
   if(op==="auto"){h+='<div class="f"><label for="oauto">Którym autem jedziesz</label><select id="oauto">'+AUTA.map(function(a){return'<option'+(a===curAuto()?" selected":"")+'>'+a+'</option>'}).join("")+'<option value="">Inne auto…</option></select></div><div class="f hide" id="oinnew"><label for="oinne">Numer rejestracyjny</label><input id="oinne" autocapitalize="characters"></div>'}
   else if(op==="tank_poza"){h+=foto+'<div class="row2"><div class="f"><label for="okm">Przebieg (km)</label><input id="okm" inputmode="numeric"></div><div class="f"><label for="olit">Litry</label><input id="olit" inputmode="decimal"></div></div><div class="row2"><div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div><div class="f"><label for="oop">Stacja / uwagi</label><input id="oop"></div></div>'}
-  else{h+='<div class="f"><label for="oop">'+(op==="problem"?"Co się stało":"Za co (np. myjnia, parking, żarówka)")+'</label><textarea id="oop"></textarea></div>'+(op==="wydatek"?'<div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div>':"")+foto}
+  else{h+='<div class="f"><label for="oop">'+(op==="problem"?"Co się stało":op==="uwagi"?"Uwagi / dodatkowe informacje":"Za co (np. myjnia, parking, żarówka)")+'</label><textarea id="oop"></textarea></div>'+(op==="wydatek"?'<div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div>':"")+foto}
   openSheet(h+'<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
   if($("ifoto"))$("ifoto").onclick=function(){$("cam").value="";$("cam").click()};
   if($("oauto"))$("oauto").onchange=function(){$("oinnew").classList.toggle("hide",this.value!=="")};

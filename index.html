@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Górol Cargo – trasa</title>
+<meta name="theme-color" content="#e8461c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trasa">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#141414;--mute:#6b6862;--line:#dcd8d0;--acc:#e8461c;--ok:#1d6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#f1efea;--mute:#a19d96;--line:#33312e;--ok:#5cc283}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:24px;margin:28px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.who{color:var(--mute);font-size:15px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600}
+.chip.sp{background:var(--acc);color:#fff}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-weight:600;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5}
+.pin{font-size:32px;letter-spacing:.4em;text-align:center;font-family:"Barlow Condensed",sans-serif}
+.day{position:relative;margin:12px 0 0;padding-left:26px}
+.day::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:3px;background:var(--line);border-radius:2px}
+.step{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;min-height:76px}
+.step::before{content:"";position:absolute;left:-23px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.step.done::before{background:var(--ok);border-color:var(--ok)}
+.step .t{font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.step .s{color:var(--mute);font-size:14px}
+.step .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.step.done .ic{background:var(--ok)}
+.step .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.step .grow{flex:1}
+.abs{width:100%;margin-top:4px;border-style:dashed}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 24px}
+.panel img{width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:var(--bg)}
+.f{display:grid;gap:4px;margin:10px 0}.f label{font-size:14px;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:10px;margin-top:14px}.acts button{flex:1}
+.msg{font-size:14px;color:var(--mute);margin:8px 0}.msg.err{color:var(--acc)}
+.list{display:grid;gap:8px}
+.it{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.it b{font-weight:600}.it .d{color:var(--mute);font-size:14px}
+.x{min-height:36px;padding:4px 10px;font-size:14px;border-color:var(--line)}
+.empty{color:var(--mute);font-size:15px;padding:10px 0}
+.out{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:500;min-height:auto;padding:0}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute)}
+td a{color:var(--acc)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Dzień w trasie</h1><div class="who" id="who">Górol Cargo</div></div>
+    <span class="chip hide" id="firma"></span>
+  </div>
+
+  <section id="login">
+    <h2>Wpisz swój PIN</h2>
+    <input id="pin" class="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN">
+    <button class="pri" id="loginBtn" style="width:100%;margin-top:10px">Wejdź</button>
+    <p class="msg" id="lmsg">PIN dostajesz od Bartka.</p>
+  </section>
+
+  <section id="adm" class="hide">
+    <h2>Wszystkie wpisy</h2>
+    <div class="row2"><input type="month" id="amies" aria-label="Miesiąc"><select id="akier" aria-label="Kierowca"><option value="">Wszyscy</option></select></div>
+    <p class="msg" id="asum"></p>
+    <div class="scroll"><table><thead><tr><th>Data</th><th>Kierowca</th><th>Firma</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+    <p style="margin-top:24px"><button class="out" id="wyloguj2">Wyloguj</button></p>
+  </section>
+
+  <section id="app" class="hide">
+    <div style="margin:14px 0 6px"><input type="date" id="dzien" aria-label="Dzień"></div>
+    <div class="day" id="day"></div>
+    <button class="abs" id="absBtn">Wolne / L4 / urlop</button>
+    <h2>Ten miesiąc</h2>
+    <div class="list" id="mies"><div class="empty">Wczytuję…</div></div>
+    <p style="margin-top:24px"><button class="out" id="wyloguj">Wyloguj</button></p>
+  </section>
+</main>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<input type="file" accept="image/*" capture="environment" id="cam" class="hide">
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var IC={
+ start:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5h8"/></svg>',
+ trasowka:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>',
+ tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
+ koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność"};
+var PIN=null,me=null,wpisy=[],mies="",pending=null;
+
+var API="https://script.google.com/macros/s/AKfycbwypw2KeZpuIawg72UCeRDqid28Uhme8fdixui3jo0Rvuzg_R7AjEB_buo1YbbSDScn/exec";
+function run(fn,args,ok,err){
+  fetch(API,{method:"POST",credentials:"omit",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
+  .then(function(r){return r.json()})
+  .then(function(j){if(j&&j.ok)ok(j.wynik);else err&&err(j&&j.blad||"błąd serwera")})
+  .catch(function(){err&&err("brak połączenia z internetem")});
+}
+function msg(el,t,e){el.textContent=t;el.className="msg"+(e?" err":"")}
+
+$("dzien").value=today();
+try{var sp=localStorage.getItem("gc_pin");if(sp)$("pin").value=sp,login()}catch(e){}
+$("loginBtn").onclick=login;
+$("pin").onkeydown=function(e){if(e.key==="Enter")login()};
+function login(){
+  var p=$("pin").value.trim();if(!/^\d{4}$|^\d{10}$/.test(p)){msg($("lmsg"),"PIN ma 4 cyfry.",1);return}
+  $("loginBtn").disabled=true;msg($("lmsg"),"Sprawdzam…");
+  run("zaloguj",[p],function(k){PIN=p;me=k;
+    if(k.admin){$("login").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Panel właściciela";$("amies").value=today().slice(0,7);loadAdm();return}
+    try{localStorage.setItem("gc_pin",p)}catch(e){}
+    $("login").classList.add("hide");$("app").classList.remove("hide");
+    $("who").textContent=k.imie+" · "+k.auto;var f=$("firma");f.textContent=k.firma;f.classList.remove("hide");if(k.firma==="Spółka")f.classList.add("sp");
+    load();},function(e){$("loginBtn").disabled=false;msg($("lmsg"),"Zły PIN. Spróbuj jeszcze raz.",1)});
+}
+$("wyloguj").onclick=$("wyloguj2").onclick=function(){try{localStorage.removeItem("gc_pin")}catch(e){}location.reload()};
+var adm=[];
+function loadAdm(){$("asum").textContent="Wczytuję…";run("wszystkie",[PIN,$("amies").value],function(l){adm=l||[];
+  var names={};adm.forEach(function(w){names[w.kierowca]=1});var cur=$("akier").value;
+  $("akier").innerHTML='<option value="">Wszyscy</option>'+Object.keys(names).sort().map(function(n){return'<option>'+esc(n)+'</option>'}).join("");$("akier").value=cur;renderAdm()},
+  function(e){$("asum").textContent="Błąd: "+e})}
+function renderAdm(){var k=$("akier").value;
+  var r=adm.filter(function(w){return!k||w.kierowca===k}).sort(function(a,b){return(a.data+a.kierowca+a.zapisano).localeCompare(b.data+b.kierowca+b.zapisano)});
+  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.firma)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="6" class="empty">Brak wpisów.</td></tr>';
+  var t=r.filter(function(w){return w.typ==="trasowka"});
+  $("asum").textContent=t.length+" trasówek (w tym "+t.filter(function(w){return w.kolko>1}).length+" drugich kółek), "+r.filter(function(w){return w.typ==="tank"}).length+" tankowań, "+r.filter(function(w){return w.typ==="nieob"}).length+" nieobecności.";}
+$("amies").onchange=loadAdm;$("akier").onchange=renderAdm;
+
+function load(){
+  mies=$("dzien").value.slice(0,7);
+  run("wpisy",[PIN,mies],function(l){wpisy=l||[];renderDay();renderMies()},function(e){$("mies").innerHTML='<div class="empty">Nie mogę wczytać wpisów: '+esc(e)+'</div>'});
+}
+$("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else{renderDay();renderMies()}};
+function dayEntries(){var d=$("dzien").value;return wpisy.filter(function(w){return w.data===d})}
+function renderDay(){
+  var de=dayEntries();function by(t){return de.filter(function(w){return w.typ===t})}
+  var tr=by("trasowka"),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=by("nieob");
+  var steps=[
+   {typ:"start",done:!!st,sub:st?st.km+" km":"Zdjęcie licznika przed wyjazdem"},
+   {typ:"trasowka",done:tr.length>0,sub:tr.length?tr.map(function(t){return(t.kolko>1?"2. kółko: ":"")+(t.nr_tr||"zdjęcie")}).join(" · ")+" — dodaj kolejną":"Zdjęcie trasówki (Zbiorczy List Przewozowy)"},
+   {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return t.km+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
+   {typ:"koniec",done:!!ko,sub:ko?ko.km+" km"+(st?" · dziś "+(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
+  $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
+   steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
+}
+$("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};$("cam").value="";$("cam").click()};
+
+function opis(w){
+  if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
+  if(w.typ==="nieob")return w.rodzaj+": "+w.od+" – "+w["do"]+(w.uwagi?" · "+w.uwagi:"");
+  return w.km+" km"+(w.litry?" · "+w.litry+" l":"");
+}
+function renderMies(){
+  var l=wpisy.slice().sort(function(a,b){return(b.data+b.zapisano).localeCompare(a.data+a.zapisano)});
+  $("mies").innerHTML=l.length?l.map(function(w){return'<div class="it"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+'</div></div><button class="x" data-del="'+esc(w.id)+'">Usuń</button></div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
+}
+$("mies").onclick=function(e){
+  var b=e.target.closest("[data-del]");if(!b)return;
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Na pewno?";setTimeout(function(){b.dataset.c="";b.textContent="Usuń"},3000);return}
+  b.disabled=true;run("usun",[PIN,b.dataset.del],load,function(){b.textContent="Błąd"});
+};
+
+function shrink(file,cb){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var sc=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    cb(c.toDataURL("image/jpeg",0.8));URL.revokeObjectURL(u)};
+  img.onerror=function(){cb(null)};img.src=u;
+}
+$("cam").onchange=function(){
+  var f=$("cam").files[0];if(!f||!pending)return;
+  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');
+  shrink(f,function(d){if(!d){$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
+    pending.foto=d;$("pv").src=d;formFor(pending.typ)});
+};
+function formFor(typ){
+  var h;
+  if(typ==="trasowka"){
+    var kol=dayEntries().filter(function(w){return w.typ==="trasowka"}).length+1;
+    h='<div class="f"><label for="ftr">Nr trasówki (TR…) – opcjonalnie</label><input id="ftr" autocapitalize="characters"></div>'+
+      '<div class="row2"><div class="f"><label for="fprz">Typ</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option><option>Mieszany</option></select></div>'+
+      '<div class="f"><label for="fkol">Kółko</label><select id="fkol"><option value="1"'+(kol===1?" selected":"")+'>1. kółko</option><option value="2"'+(kol>1?" selected":"")+'>2. kółko</option></select></div></div>';
+  }else{
+    h='<div class="f"><label for="fkm">Przebieg z licznika (km)</label><input id="fkm" inputmode="numeric"></div>'+
+      (typ==="tank"?'<div class="f"><label for="flit">Litry (opcjonalnie)</label><input id="flit" inputmode="decimal"></div>':"");
+  }
+  $("form").innerHTML=h+'<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>';
+  $("anul").onclick=closeSheet;$("zap").onclick=function(){save(typ)};
+}
+function save(typ){
+  var b=$("zap"),fm=$("fmsg");b.disabled=true;
+  var w={typ:typ,data:$("dzien").value,foto:pending.foto.split(",")[1]};
+  if(typ==="trasowka"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=$("fkol").value}
+  else{w.km=String($("fkm").value).replace(/\D/g,"");
+    if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}
+    if(typ==="tank")w.litry=$("flit").value;
+    var st=dayEntries().filter(function(x){return x.typ==="start"})[0];
+    if(typ==="koniec"&&st&&+w.km<+st.km){msg(fm,"Koniec mniejszy niż start ("+st.km+") – sprawdź.",1);b.disabled=false;return}}
+  msg(fm,"Wysyłam…");
+  run("zapisz",[PIN,w],function(){closeSheet();load()},function(e){msg(fm,"Nie zapisano: "+e+". Spróbuj ponownie.",1);b.disabled=false});
+}
+$("absBtn").onclick=function(){
+  var d=$("dzien").value;
+  openSheet('<h2 style="margin-top:0">Wolne / L4 / urlop</h2>'+
+  '<div class="f"><label for="nrodz">Rodzaj</label><select id="nrodz"><option>Urlop</option><option>L4</option><option>Wolne</option><option>Urlop bezpłatny</option></select></div>'+
+  '<div class="row2"><div class="f"><label for="nod">Od</label><input type="date" id="nod" value="'+d+'"></div><div class="f"><label for="ndo">Do</label><input type="date" id="ndo" value="'+d+'"></div></div>'+
+  '<div class="f"><label for="nuw">Uwagi</label><input id="nuw"></div>'+
+  '<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
+  $("anul").onclick=closeSheet;
+  $("zap").onclick=function(){var od=$("nod").value,dd=$("ndo").value;if(!od||!dd||dd<od){msg($("fmsg"),"Sprawdź daty.",1);return}
+    $("zap").disabled=true;run("zapisz",[PIN,{typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value}],function(){closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+};
+function openSheet(h){$("panel").innerHTML=h;$("sheet").classList.add("on")}
+function closeSheet(){$("sheet").classList.remove("on");pending=null}
+$("sheet").onclick=function(e){if(e.target.id==="sheet")closeSheet()};
+})();
+</script>
+</body>
+</html>

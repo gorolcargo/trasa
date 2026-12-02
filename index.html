@@ -57,6 +57,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-weight:600;color:var(--mute)}
 td a{color:var(--acc)}
+.alert{background:rgba(232,70,28,.12);border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-weight:600}.alert.ok{background:transparent;border-color:var(--line);color:var(--mute);font-weight:400;font-size:14px}
 .hide{display:none!important}
 </style>
 </head>
@@ -83,9 +84,11 @@ td a{color:var(--acc)}
   </section>
 
   <section id="app" class="hide">
+    <div id="karta"></div>
     <div style="margin:14px 0 6px"><input type="date" id="dzien" aria-label="Dzień"></div>
     <div class="day" id="day"></div>
     <button class="abs" id="absBtn">Wolne / L4 / urlop</button>
+    <button class="abs" id="kartaBtn">Sczytałem kartę kierowcy</button>
     <h2>Ten miesiąc</h2>
     <div class="list" id="mies"><div class="empty">Wczytuję…</div></div>
     <p style="margin-top:24px"><button class="out" id="wyloguj">Wyloguj</button></p>
@@ -105,7 +108,7 @@ var IC={
  trasowka:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>',
  tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
  koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
-var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność"};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty"};
 var PIN=null,me=null,wpisy=[],mies="",pending=null;
 
 var API="https://script.google.com/macros/s/AKfycbwypw2KeZpuIawg72UCeRDqid28Uhme8fdixui3jo0Rvuzg_R7AjEB_buo1YbbSDScn/exec";
@@ -129,7 +132,7 @@ function login(){
     try{localStorage.setItem("gc_pin",p)}catch(e){}
     $("login").classList.add("hide");$("app").classList.remove("hide");
     $("who").textContent=k.imie+" · "+k.auto;var f=$("firma");f.textContent=k.firma;f.classList.remove("hide");if(k.firma==="Spółka")f.classList.add("sp");
-    load();},function(e){$("loginBtn").disabled=false;msg($("lmsg"),"Zły PIN. Spróbuj jeszcze raz.",1)});
+    renderKarta();load();},function(e){$("loginBtn").disabled=false;msg($("lmsg"),"Zły PIN. Spróbuj jeszcze raz.",1)});
 }
 $("wyloguj").onclick=$("wyloguj2").onclick=function(){try{localStorage.removeItem("gc_pin")}catch(e){}location.reload()};
 var adm=[];
@@ -170,6 +173,7 @@ $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pendin
 
 function opis(w){
   if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
+  if(w.typ==="karta")return"karta kierowcy sczytana";
   if(w.typ==="nieob")return w.rodzaj+": "+w.od+" – "+w["do"]+(w.uwagi?" · "+w.uwagi:"");
   return w.km+" km"+(w.litry?" · "+w.litry+" l":"");
 }
@@ -232,6 +236,19 @@ $("absBtn").onclick=function(){
   $("anul").onclick=closeSheet;
   $("zap").onclick=function(){var od=$("nod").value,dd=$("ndo").value;if(!od||!dd||dd<od){msg($("fmsg"),"Sprawdź daty.",1);return}
     $("zap").disabled=true;run("zapisz",[PIN,{typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value}],function(){closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+};
+function dni(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)}
+function plus(d,n){var x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function renderKarta(){var el=$("karta");if(!me)return;
+  if(!me.karta){el.innerHTML='<div class="alert">Oznacz poniżej, kiedy ostatnio sczytałeś kartę kierowcy – po 28 dniach przypomnę o kolejnym sczytaniu.</div>';return}
+  var n=dni(me.karta,today());
+  el.innerHTML=n>=28?'<div class="alert">Sczytaj kartę kierowcy! Ostatnio: '+esc(me.karta)+' ('+n+' dni temu).</div>':'<div class="alert ok">Karta sczytana '+esc(me.karta)+'. Następne sczytanie najpóźniej '+plus(me.karta,28)+'.</div>'}
+$("kartaBtn").onclick=function(){
+  openSheet('<h2 style="margin-top:0">Sczytanie karty kierowcy</h2><div class="f"><label for="kd">Kiedy sczytana</label><input type="date" id="kd" value="'+today()+'"></div>'+
+  '<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
+  $("anul").onclick=closeSheet;
+  $("zap").onclick=function(){var d=$("kd").value;if(!d){msg($("fmsg"),"Podaj datę.",1);return}$("zap").disabled=true;
+    run("zapisz",[PIN,{typ:"karta",data:d}],function(){if(!me.karta||d>me.karta)me.karta=d;renderKarta();closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function openSheet(h){$("panel").innerHTML=h;$("sheet").classList.add("on")}
 function closeSheet(){$("sheet").classList.remove("on");pending=null}

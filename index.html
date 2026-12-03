@@ -258,7 +258,7 @@ $("absBtn").onclick=function(){
   '<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
   $("anul").onclick=closeSheet;
   $("zap").onclick=function(){var od=$("nod").value,dd=$("ndo").value;if(!od||!dd||dd<od){msg($("fmsg"),"Sprawdź daty.",1);return}
-    $("zap").disabled=true;run("zapisz",[PIN,{typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value}],function(){closeSheet();load();odswiezUrlop()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+    $("zap").disabled=true;run("zapisz",[PIN,{typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value}],function(r){closeSheet();load();odswiezUrlop();if(r&&r.info){openSheet('<h2 style="margin-top:0">Urlop</h2><p>'+esc(r.info)+'</p><div class="acts"><button class="pri" id="okInfo">OK</button></div>');$("okInfo").onclick=closeSheet}},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function dni(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)}
 function plus(d,n){var x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}

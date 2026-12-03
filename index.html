@@ -221,12 +221,12 @@ $("cam").onchange=function(){
   if(pending.inline){shrink(f,function(d){if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
   openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');
   shrink(f,function(d){if(!d){$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
-    pending.foto=d;$("pv").src=d;formFor(pending.typ)});
+    pending.foto=d;$("pv").src=d;formFor(pending.typ);ocr(pending.typ)});
 };
 function formFor(typ){
   var h;
   if(typ==="trasowka"||typ==="kolko2"){
-    h='<div class="f"><label for="ftr">Nr trasówki (TR…) – opcjonalnie</label><input id="ftr" autocapitalize="characters"></div>'+
+    h='<div class="f"><label for="ftr">Nr trasówki (odczytam ze zdjęcia – sprawdź)</label><input id="ftr" autocapitalize="characters"></div>'+
       '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option></select></div>';
   }else{
     h='<div class="f"><label for="fkm">Przebieg z licznika (km)</label><input id="fkm" inputmode="numeric"></div>'+
@@ -238,7 +238,7 @@ function formFor(typ){
 function save(typ){
   var b=$("zap"),fm=$("fmsg");b.disabled=true;
   var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:""};
-  if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=$("ftr").value.trim();w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1}
+  if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=normTR($("ftr").value);w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1}
   else{w.km=String($("fkm").value).replace(/\D/g,"");
     if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}
     if(typ==="tank")w.litry=$("flit").value;
@@ -303,6 +303,19 @@ $("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;v
     $("zap").disabled=true;msg(fm,"Wysyłam…");
     run("zapisz",[PIN,w],function(){closeSheet();load()},function(e){msg(fm,"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
+function normTR(v){var n=String(v||"").toUpperCase().replace(/\s/g,"");if(/^\d{7}$/.test(n))n="TR0"+n;else if(/^\d{8}$/.test(n))n="TR"+n;return n}
+function ostatniKm(){var a=curAuto(),k=0;wpisy.forEach(function(w){if(w.auto===a&&+w.km>k)k=+w.km});return k}
+function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto)return;msg(m,"Odczytuję zdjęcie…");var p=pending;
+  run("odczytaj",[PIN,p.foto.split(",")[1]],function(t){if(pending!==p)return;t=String(t||"");
+    if(typ==="trasowka"||typ==="kolko2"){var r=t.match(/TR\s*0?\s*(\d{7,8})/i);if(r&&$("ftr")&&!$("ftr").value)$("ftr").value=normTR(r[1]);
+      if($("fprz")){if(/odbi[oó]r/i.test(t))$("fprz").value="Odbiory";else if(/dystryb/i.test(t))$("fprz").value="Dystrybucja"}
+      msg(m,r?"Odczytano numer trasówki – sprawdź i zapisz.":"Nie odczytałem numeru – możesz wpisać ręcznie albo zapisać bez numeru.",!r);return}
+    if(!$("fkm"))return;var last=ostatniKm(),c=[],x,re=/(?:^|[^\d])(\d{1,3}(?: \d{3})+|\d{5,7})(?:[,.]\d)?(?!\d)/g;
+    while((x=re.exec(t))){var n=+x[1].replace(/ /g,"");if(n>=10000&&n<=3000000)c.push(n)}
+    var best=null;if(last){c.filter(function(n){return n>=last-5&&n<=last+2000}).forEach(function(n){if(best===null||Math.abs(n-last)<Math.abs(best-last))best=n})}
+    if(best===null&&c.length)best=Math.max.apply(null,c);
+    if(best!==null&&!$("fkm").value){$("fkm").value=best;msg(m,"Odczytano "+best+" km – sprawdź i zapisz.")}else msg(m,"Nie odczytałem licznika – wpisz ręcznie.",1)},
+  function(){if(pending===p)msg(m,"Nie udało się odczytać – wpisz ręcznie.",1)})}
 function openSheet(h){$("panel").innerHTML=h;$("sheet").classList.add("on")}
 function closeSheet(){$("sheet").classList.remove("on");pending=null}
 $("sheet").onclick=function(e){if(e.target.id==="sheet")closeSheet()};

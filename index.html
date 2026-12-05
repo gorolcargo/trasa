@@ -2,18 +2,22 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Górol Cargo – trasa</title>
 <meta name="theme-color" content="#e8461c">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trasa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f2ee;--card:#fff;--ink:#141414;--mute:#6b6862;--line:#dcd8d0;--acc:#e8461c;--ok:#1d6b3a}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#f1efea;--mute:#a19d96;--line:#33312e;--ok:#5cc283}}
+:root{--bg:#f4f2ee;--card:#fff;--ink:#141414;--mute:#6b6862;--line:#dcd8d0;--acc:#e8461c;--ok:#1d6b3a;--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#f1efea;--mute:#a19d96;--line:#33312e;--ok:#5cc283;--warn:#e0a040}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+main{max-width:560px;margin:0 auto;padding:18px 16px 60px;padding-top:max(18px,env(safe-area-inset-top))}
 h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
 h1{font-size:34px}h2{font-size:24px;margin:28px 0 10px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -40,15 +44,17 @@ button:disabled{opacity:.5}
 .abs{width:100%;margin-top:4px;border-style:dashed}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.on{display:flex}
-.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 24px}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 24px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 .panel img{width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:var(--bg)}
 .f{display:grid;gap:4px;margin:10px 0}.f label{font-size:14px;color:var(--mute)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.acts{display:flex;gap:10px;margin-top:14px}.acts button{flex:1}
-.msg{font-size:14px;color:var(--mute);margin:8px 0}.msg.err{color:var(--acc)}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.acts button{flex:1 1 40%}
+.col{display:grid;gap:10px;margin-top:14px}
+.msg{font-size:14px;color:var(--mute);margin:8px 0}.msg.err{color:var(--acc)}.msg.warn{color:var(--warn);font-weight:600}
 .list{display:grid;gap:8px}
 .it{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
 .it b{font-weight:600}.it .d{color:var(--mute);font-size:14px}
+.it.pend{border-style:dashed}
 .x{min-height:36px;padding:4px 10px;font-size:14px;border-color:var(--line)}
 .empty{color:var(--mute);font-size:15px;padding:10px 0}
 .out{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:500;min-height:auto;padding:0}
@@ -64,6 +70,24 @@ td a{color:var(--acc)}
 textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;min-height:90px}
 button.alert{width:100%;text-align:left;color:var(--ink)}
 .urlop{margin:24px 0 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.sum{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1}
+.sum span{font-size:13px;color:var(--mute)}
+.net{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(178,106,0,.12);border:1.5px solid var(--warn);font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.net button{min-height:36px;padding:4px 10px;font-size:14px}
+.inst{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.inst img{width:36px;height:36px;border-radius:8px;flex:none}.inst .grow{flex:1}
+.inst button{min-height:36px;padding:4px 10px;font-size:14px}
+.kaf{display:grid;gap:10px;margin-top:12px}
+.kf{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.kf.zle{border-color:var(--acc)}.kf.ok{border-color:var(--ok)}
+.kf h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:22px;display:flex;justify-content:space-between;gap:8px}
+.kf h3 small{font-family:Barlow,sans-serif;font-size:14px;color:var(--mute);font-weight:500}
+.kf ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;display:grid;gap:2px}
+.kf li.no{color:var(--acc);font-weight:600}.kf li.ok::before{content:"✓ ";color:var(--ok);font-weight:700}.kf li.no::before{content:"✗ "}
+.kf .stat{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.kf .stat b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
 .busy{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-weight:700;font-size:18px;text-align:center;padding:20px;touch-action:none}
 .busy .spin{width:56px;height:56px;border:6px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 0.9s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -76,6 +100,8 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
     <div><h1>Dzień w trasie</h1><div class="who" id="who">Górol Cargo</div></div>
     <span class="chip hide" id="firma"></span>
   </div>
+  <div id="net" class="net hide" role="status"></div>
+  <div id="inst" class="inst hide"></div>
 
   <section id="login">
     <h2>Wpisz swój PIN</h2>
@@ -85,10 +111,15 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
   </section>
 
   <section id="adm" class="hide">
-    <h2>Wszystkie wpisy</h2>
-    <div class="row2"><input type="month" id="amies" aria-label="Miesiąc"><select id="akier" aria-label="Kierowca"><option value="">Wszyscy</option></select></div>
-    <p class="msg" id="asum"></p>
-    <div class="scroll"><table><thead><tr><th>Data</th><th>Kierowca</th><th>Firma</th><th>Auto</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+    <h2>Dzień</h2>
+    <input type="date" id="adzien" aria-label="Dzień">
+    <div class="kaf" id="akaf"><div class="empty">Wczytuję…</div></div>
+    <button class="more" id="alistaBtn" aria-expanded="false">Wszystkie wpisy z miesiąca ▾</button>
+    <div id="alista" class="hide">
+      <div class="row2" style="margin-top:10px"><input type="month" id="amies" aria-label="Miesiąc"><select id="akier" aria-label="Kierowca"><option value="">Wszyscy</option></select></div>
+      <p class="msg" id="asum"></p>
+      <div class="scroll"><table><thead><tr><th>Data</th><th>Godz.</th><th>Kierowca</th><th>Auto</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+    </div>
     <p style="margin-top:24px"><button class="out" id="wyloguj2">Wyloguj</button></p>
   </section>
 
@@ -108,6 +139,7 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
       <button data-op="uwagi">Uwagi / dodatkowe informacje</button>
       <button id="kartaBtn">Sczytałem kartę kierowcy</button>
     </div>
+    <div class="sum" id="sum"></div>
     <h2>Ten miesiąc</h2>
     <div class="list" id="mies"><div class="empty">Wczytuję…</div></div>
     <p class="urlop hide" id="urlopInfo"></p>
@@ -117,12 +149,19 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
 
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <input type="file" accept="image/*" capture="environment" id="cam" class="hide">
+<input type="file" accept="image/*" id="gal" class="hide">
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function p2(n){return("0"+n).slice(-2)}
+function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function today(){return ymd(new Date())}
+function teraz(){var d=new Date();return ymd(d)+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
+function tys(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function odm(n){n=Math.abs(n);var j=n%10,d=n%100;return n===1?"kilometr":(j>=2&&j<=4&&(d<12||d>14))?"kilometry":"kilometrów"}
+function ls(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var IC={
  start:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5h8"/></svg>',
  trasowka:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>',
@@ -131,70 +170,184 @@ var IC={
  koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
 var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda",uwagi:"Uwagi"};
 var AUTA=["GDA6338A","CRAVN86","CRA7A48","CRAXR43"];
-var PIN=null,me=null,wpisy=[],mies="",pending=null;
+var PIN=null,me=null,wpisy=[],mies="",pending=null,offline=false;
 
+/* ---------- połączenie z serwerem ---------- */
 var API="https://script.google.com/macros/s/AKfycbwypw2KeZpuIawg72UCeRDqid28Uhme8fdixui3jo0Rvuzg_R7AjEB_buo1YbbSDScn/exec";
 function run(fn,args,ok,err){
-  fetch(API,{method:"POST",credentials:"omit",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},fn==="zapisz"||fn==="odczytaj"?60000:25000);
+  fetch(API,{method:"POST",credentials:"omit",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.json()})
-  .then(function(j){if(j&&j.ok)ok(j.wynik);else err&&err(j&&j.blad||"błąd serwera")})
-  .catch(function(){err&&err("brak połączenia z internetem")});
+  .then(function(j){clearTimeout(tm);setNet(false);if(j&&j.ok)ok(j.wynik);else err&&err(j&&j.blad||"błąd serwera",false)})
+  .catch(function(){clearTimeout(tm);setNet(true);err&&err("brak połączenia z internetem",true)});
 }
-function msg(el,t,e){el.textContent=t;el.className="msg"+(e?" err":"")}
+function msg(el,t,e){el.textContent=t;el.className="msg"+(e===1||e===true?" err":e==="w"?" warn":"")}
 
+/* ---------- kolejka: wpisy bez zasięgu ---------- */
+function qKey(){return"gc_kolejka_"+(me&&me.imie||"")}
+function kolejka(){return ls(qKey())||[]}
+function cid(){var s="",a="abcdefghijklmnopqrstuvwxyz0123456789";for(var i=0;i<10;i++)s+=a[Math.floor(Math.random()*36)];return s}
+function wyslij(w,ok,err){
+  w.cid=w.cid||cid();if(!w.czas)w.czas=teraz();
+  run("zapisz",[PIN,w],function(r){ok(r)},function(e,net){
+    if(!net){err(e);return}
+    var q=kolejka();q.push({w:w,dodano:teraz()});
+    if(!ls(qKey(),q)){q.pop();if(w.foto){var w2=Object.assign({},w,{foto:"",uwagi:((w.uwagi||"")+" [zdjęcie nie zmieściło się w pamięci telefonu]").trim()});q.push({w:w2,dodano:teraz()});if(ls(qKey(),q)){ok({offline:true});pokazNet();return}}err("Brak zasięgu i brak miejsca w telefonie. Spróbuj za chwilę.");return}
+    ok({offline:true});pokazNet()});
+}
+var syncTrwa=false;
+function sync(){
+  if(syncTrwa||!PIN||!me||me.admin)return;var q=kolejka();if(!q.length){pokazNet();return}
+  var el=q.filter(function(x){return!x.blad})[0];if(!el){pokazNet();return}
+  syncTrwa=true;
+  run("zapisz",[PIN,el.w],function(){var q2=kolejka().filter(function(x){return x.w.cid!==el.w.cid});ls(qKey(),q2);syncTrwa=false;if(q2.length)sync();else{pokazNet();load()}},
+    function(e,net){syncTrwa=false;if(!net){var q2=kolejka();q2.forEach(function(x){if(x.w.cid===el.w.cid)x.blad=e});
+      var a=q2.filter(function(x){return x.w.cid===el.w.cid}),b=q2.filter(function(x){return x.w.cid!==el.w.cid});ls(qKey(),b.concat(a));}pokazNet();render()});
+}
+function setNet(b){offline=b;pokazNet()}
+function pokazNet(){var el=$("net");if(!me||me.admin){el.classList.add("hide");return}
+  var q=kolejka(),n=q.length,zle=q.filter(function(x){return x.blad}).length;
+  if(!n&&!offline){el.classList.add("hide");return}
+  el.innerHTML='<span>'+(offline?'<b>Brak zasięgu.</b> ':'')+(n?'Czeka na wysłanie: <b>'+n+'</b>'+(zle?' ('+zle+' z błędem)':'')+'. Wyślę samo, gdy wróci internet.':'Wpisy zapiszą się w telefonie i wyślą same.')+'</span>'+(n?'<button id="netBtn">Wyślij teraz</button>':'');
+  el.classList.remove("hide");if($("netBtn"))$("netBtn").onclick=function(){q=kolejka();q.forEach(function(x){delete x.blad});ls(qKey(),q);sync()}}
+window.addEventListener("online",function(){sync()});
+setInterval(function(){if(kolejka().length)sync()},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&me&&!me.admin){sync();if(!kolejka().length)load()}});
+
+/* ---------- logowanie ---------- */
 $("dzien").value=today();
-try{var sp=localStorage.getItem("gc_pin");if(sp)$("pin").value=sp,login()}catch(e){}
+var sp=ls("gc_pin");if(sp){$("pin").value=sp;login()}
 $("loginBtn").onclick=login;
 $("pin").onkeydown=function(e){if(e.key==="Enter")login()};
+function wejdz(k){
+  $("login").classList.add("hide");$("app").classList.remove("hide");
+  $("who").textContent=k.imie+" · "+k.auto;var f=$("firma");f.textContent=k.firma;f.classList.remove("hide");if(k.firma==="Spółka")f.classList.add("sp");
+  renderKarta();renderUrlop();pokazInst();load();sync();
+}
 function login(){
   var p=$("pin").value.trim();if(!/^\d{4}$|^\d{10}$/.test(p)){msg($("lmsg"),"PIN ma 4 cyfry.",1);return}
   $("loginBtn").disabled=true;msg($("lmsg"),"Sprawdzam…");
   run("zaloguj",[p],function(k){PIN=p;me=k;
-    if(k.admin){$("login").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Panel właściciela";$("amies").value=today().slice(0,7);loadAdm();return}
-    try{localStorage.setItem("gc_pin",p)}catch(e){}
-    $("login").classList.add("hide");$("app").classList.remove("hide");
-    $("who").textContent=k.imie+" · "+k.auto;var f=$("firma");f.textContent=k.firma;f.classList.remove("hide");if(k.firma==="Spółka")f.classList.add("sp");
-    renderKarta();renderUrlop();load();},function(e){$("loginBtn").disabled=false;msg($("lmsg"),"Zły PIN. Spróbuj jeszcze raz.",1)});
+    if(k.admin){$("login").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Panel właściciela";$("adzien").value=today();$("amies").value=today().slice(0,7);loadAdm();return}
+    ls("gc_pin",p);ls("gc_me",{pin:p,me:k});wejdz(k)},
+  function(e,net){var c=ls("gc_me");
+    if(net&&c&&c.pin===p){PIN=p;me=c.me;wejdz(me);return}
+    $("loginBtn").disabled=false;msg($("lmsg"),net?"Brak internetu – nie mogę sprawdzić PIN-u.":"Zły PIN. Spróbuj jeszcze raz.",1)});
 }
-$("wyloguj").onclick=$("wyloguj2").onclick=function(){try{localStorage.removeItem("gc_pin")}catch(e){}location.reload()};
-var adm=[];
-function loadAdm(){$("asum").textContent="Wczytuję…";run("wszystkie",[PIN,$("amies").value],function(l){adm=l||[];
-  var names={};adm.forEach(function(w){names[w.kierowca]=1});var cur=$("akier").value;
-  $("akier").innerHTML='<option value="">Wszyscy</option>'+Object.keys(names).sort().map(function(n){return'<option>'+esc(n)+'</option>'}).join("");$("akier").value=cur;renderAdm()},
-  function(e){$("asum").textContent="Błąd: "+e})}
+$("wyloguj").onclick=$("wyloguj2").onclick=function(){if(kolejka().length&&!confirm("Masz niewysłane wpisy. Wylogować? (zostaną w telefonie)"))return;ls("gc_pin",null);location.reload()};
+
+/* ---------- podpowiedź: ikona na ekranie ---------- */
+var instEvt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEvt=e;pokazInst()});
+function pokazInst(){var el=$("inst");
+  var st=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(st||ls("gc_inst_ukryj")||!me||me.admin){el.classList.add("hide");return}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var t=instEvt?'Dodaj ikonę „Trasa” na ekran telefonu – będzie się otwierać jak aplikacja.':ios?'Dodaj ikonę na ekran: w Safari kliknij <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b>.':'Dodaj ikonę na ekran: w Chrome kliknij <b>⋮</b> (prawy górny róg) → <b>Dodaj do ekranu głównego</b>.';
+  el.innerHTML='<img src="'+document.querySelector('link[rel=apple-touch-icon]').href+'" alt=""><span class="grow">'+t+'</span>'+(instEvt?'<button class="pri" id="instBtn">Dodaj</button>':'')+'<button class="out" id="instX" aria-label="Ukryj">✕</button>';
+  el.classList.remove("hide");
+  if($("instBtn"))$("instBtn").onclick=function(){instEvt.prompt();instEvt.userChoice.then(function(){instEvt=null;pokazInst()})};
+  $("instX").onclick=function(){ls("gc_inst_ukryj",1);el.classList.add("hide")};
+}
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+
+/* ---------- panel właściciela ---------- */
+var adm=[],admPrev=[],kier=[];
+function loadAdm(){
+  var d=$("adzien").value||today(),m=d.slice(0,7);$("akaf").innerHTML='<div class="empty">Wczytuję…</div>';
+  run("kierowcyLista",[PIN],function(l){kier=l||[];
+    run("wszystkie",[PIN,m],function(l2){adm=l2||[];$("amies").value=m;renderKaf();fillKier();renderAdm();
+      var x=new Date(m+"-15T12:00");x.setMonth(x.getMonth()-1);run("wszystkie",[PIN,ymd(x).slice(0,7)],function(l3){admPrev=l3||[];renderKaf()},function(){})},function(e){$("akaf").innerHTML='<div class="empty">Błąd: '+esc(e)+'</div>'})},
+    function(e){$("akaf").innerHTML='<div class="empty">Błąd: '+esc(e)+'</div>'});
+}
+function godz(w){return w&&w.czas?String(w.czas).slice(11,16):""}
+function spalanie(auto,doDnia){
+  var t=adm.concat(admPrev).filter(function(w){return w.auto===auto&&(w.typ==="tank"||w.typ==="tank_poza")&&+w.km>0&&w.data<=doDnia}).sort(function(a,b){return +a.km-+b.km});
+  for(var i=t.length-1;i>0;i--){var a=t[i],b=t[i-1],d=+a.km-+b.km,l=parseFloat(String(a.litry).replace(",","."));if(l>0&&d>50)return{l100:l/d*100,data:a.data}}
+  return null}
+function renderKaf(){
+  var d=$("adzien").value,dz=new Date(d+"T12:00").getDay(),robo=dz!==0&&dz!==6;
+  var html=kier.map(function(k){
+    var de=adm.filter(function(w){return w.kierowca===k.imie&&w.data===d});
+    var nb=adm.filter(function(w){return w.kierowca===k.imie&&w.typ==="nieob"&&w.od<=d&&w["do"]>=d})[0];
+    var by=function(t){return de.filter(function(w){return w.typ===t})};
+    var st=by("start")[0],ko=by("koniec")[0],tr=by("trasowka"),tk=by("tank"),inne=de.filter(function(w){return["uwagi","problem","wydatek","tank_poza","auto"].indexOf(w.typ)>=0});
+    var auto=(by("auto").slice(-1)[0]||{}).auto||k.auto;
+    if(nb)return'<div class="kf"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><p class="msg" style="margin:6px 0 0">'+esc(nb.rodzaj)+' ('+esc(nb.od)+' – '+esc(nb["do"])+')</p></div>';
+    if(!de.length)return'<div class="kf'+(robo?' zle':'')+'"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><p class="msg'+(robo?' err':'')+'" style="margin:6px 0 0">'+(robo?'Brak jakichkolwiek wpisów':'Brak wpisów (weekend)')+'</p></div>';
+    var li=function(ok,t){return'<li class="'+(ok?'ok':'no')+'">'+t+'</li>'};
+    var tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2});
+    var items=li(!!st,st?'Start '+godz(st)+' · '+tys(st.km)+' km':'Brak licznika na start')+
+      li(tr1.length>0,tr1.length?'Trasówka '+tr1.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')}).join(", "):'Brak trasówki')+
+      (tr2.length?li(true,'2. kółko '+tr2.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')}).join(", ")):'')+
+      tk.map(function(t){return li(true,'Tankowanie '+godz(t)+' · '+tys(t.km)+' km'+(t.litry?' · '+esc(t.litry)+' l':''))}).join("")+
+      li(!!ko,ko?'Koniec '+godz(ko)+' · '+tys(ko.km)+' km':'Brak licznika na koniec')+
+      inne.map(function(w){return'<li>'+NAZWA[w.typ]+': '+esc(opis(w))+'</li>'}).join("");
+    var km=st&&ko?(+ko.km-+st.km):null,cz="";
+    if(st&&ko&&st.czas&&ko.czas){var m=(new Date(ko.czas.replace(" ","T"))-new Date(st.czas.replace(" ","T")))/60000;if(m>0)cz=Math.floor(m/60)+" h "+p2(Math.round(m%60))+" min"}
+    var sp=spalanie(auto,d),komplet=st&&ko&&tr1.length;
+    return'<div class="kf'+(komplet?' ok':' zle')+'"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><ul>'+items+'</ul><div class="stat">'+
+      (km!==null?'<span><b>'+tys(km)+'</b> km</span>':'')+(cz?'<span><b>'+cz+'</b> pracy</span>':'')+
+      (sp?'<span>Spalanie: <b>'+sp.l100.toFixed(1).replace(".",",")+'</b> l/100</span>':'')+'</div></div>';
+  }).join("");
+  $("akaf").innerHTML=html||'<div class="empty">Brak kierowców.</div>';
+}
+$("adzien").onchange=function(){var d=$("adzien").value;if(d.slice(0,7)!==$("amies").value)loadAdm();else renderKaf()};
+$("alistaBtn").onclick=function(){var o=$("alista").classList.toggle("hide");this.setAttribute("aria-expanded",String(!o));this.textContent=o?"Wszystkie wpisy z miesiąca ▾":"Wszystkie wpisy z miesiąca ▴"};
+function fillKier(){var names={};adm.forEach(function(w){names[w.kierowca]=1});var cur=$("akier").value;
+  $("akier").innerHTML='<option value="">Wszyscy</option>'+Object.keys(names).sort().map(function(n){return'<option>'+esc(n)+'</option>'}).join("");$("akier").value=cur}
 function renderAdm(){var k=$("akier").value;
-  var r=adm.filter(function(w){return!k||w.kierowca===k}).sort(function(a,b){return(a.data+a.kierowca+a.zapisano).localeCompare(b.data+b.kierowca+b.zapisano)});
-  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.firma)+'</td><td>'+esc(w.auto)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">Brak wpisów.</td></tr>';
+  var r=adm.filter(function(w){return!k||w.kierowca===k}).sort(function(a,b){return(a.data+a.kierowca+(a.czas||a.zapisano)).localeCompare(b.data+b.kierowca+(b.czas||b.zapisano))});
+  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(godz(w))+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.auto)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+(w.punkty?' · '+esc(w.punkty)+' pkt':'')+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">Brak wpisów.</td></tr>';
   var t=r.filter(function(w){return w.typ==="trasowka"});
   $("asum").textContent=t.length+" trasówek (w tym "+t.filter(function(w){return w.kolko>1}).length+" drugich kółek), "+r.filter(function(w){return w.typ==="tank"}).length+" tankowań, "+r.filter(function(w){return w.typ==="nieob"}).length+" nieobecności.";}
-$("amies").onchange=loadAdm;$("akier").onchange=renderAdm;
+$("amies").onchange=function(){var m=$("amies").value;run("wszystkie",[PIN,m],function(l){adm=l||[];fillKier();renderAdm()},function(e){$("asum").textContent="Błąd: "+e})};
+$("akier").onchange=renderAdm;
 
+/* ---------- dzień kierowcy ---------- */
 function load(){
   mies=$("dzien").value.slice(0,7);
-  run("wpisy",[PIN,mies],function(l){wpisy=l||[];renderDay();renderMies();renderBraki()},function(e){$("mies").innerHTML='<div class="empty">Nie mogę wczytać wpisów: '+esc(e)+'</div>'});
+  run("wpisy",[PIN,mies],function(l){wpisy=l||[];ls("gc_wp_"+me.imie+"_"+mies,wpisy);render()},
+    function(e,net){var c=ls("gc_wp_"+me.imie+"_"+mies);if(c){wpisy=c;render()}else if(!net)$("mies").innerHTML='<div class="empty">Nie mogę wczytać wpisów: '+esc(e)+'</div>';else{wpisy=[];render()}});
 }
-$("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else{renderDay();renderMies()}};
-function dayEntries(){var d=$("dzien").value;return wpisy.filter(function(w){return w.data===d})}
+function wszystkieWpisy(){return wpisy.concat(kolejka().map(function(x){var w=Object.assign({},x.w);w.id=w.cid;w.pend=true;w.blad=x.blad;delete w.foto;if(w.typ==="nieob")w.data=w.od;return w}))}
+function render(){renderDay();renderMies();renderBraki();renderSum();pokazNet()}
+$("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else render()};
+function dayEntries(){var d=$("dzien").value;return wszystkieWpisy().filter(function(w){return w.data===d})}
 function renderDay(){
   var de=dayEntries();function by(t){return de.filter(function(w){return w.typ===t})}
-  var tr=by("trasowka"),tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2}),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=by("nieob");
+  var tr=by("trasowka"),tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2}),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=wszystkieWpisy().filter(function(w){return w.typ==="nieob"&&w.od<=$("dzien").value&&w["do"]>=$("dzien").value});
   var steps=[
-   {typ:"start",done:!!st,sub:st?st.km+" km":"Zdjęcie licznika przed wyjazdem"},
+   {typ:"start",done:!!st,sub:st?tys(st.km)+" km":"Zdjęcie licznika przed wyjazdem"},
    {typ:"trasowka",done:tr1.length>0,sub:tr1.length?tr1.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Zdjęcie trasówki – 1. kółko"},
    {typ:"kolko2",done:tr2.length>0,sub:tr2.length?tr2.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Jedziesz drugie kółko? Zrób zdjęcie drugiej trasówki"},
-   {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return t.km+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
-   {typ:"koniec",done:!!ko,sub:ko?ko.km+" km"+(st?" · dziś "+(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
+   {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return tys(t.km)+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
+   {typ:"koniec",done:!!ko,sub:ko?tys(ko.km)+" km"+(st?" · dziś "+tys(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
   renderAuto();
   $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
    steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
 }
+var LICZNIK=["start","tank","koniec"];
 $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};
   if(pending.typ==="trasowka"||pending.typ==="kolko2"){$("cam").value="";$("cam").click();return}
-  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><div class="acts"><button class="pri" id="zfoto">Zrób zdjęcie</button><button id="zrecz">Wpisz ręcznie</button></div><div id="form"></div>');
+  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><div id="szybki"></div><div class="acts"><button class="pri" id="zfoto">Zrób zdjęcie</button><button id="zgal">Z galerii</button><button id="zrecz" style="flex-basis:100%">Wpisz ręcznie</button></div><div id="form"></div>');
   $("zfoto").onclick=function(){$("cam").value="";$("cam").click()};
+  $("zgal").onclick=function(){$("gal").value="";$("gal").click()};
   $("zrecz").onclick=function(){pending.foto=null;formFor(pending.typ);setTimeout(function(){$("fkm").focus()},50)};
+  if(pending.typ==="start")szybkiStart(pending);
 };
-
+/* poprzedni stan licznika auta (z serwera – od wszystkich kierowców; bez zasięgu – z telefonu) */
+function poprzedni(auto,d,cb){
+  run("licznik",[PIN,auto,d],function(r){cb(r)},function(){var b=null;wszystkieWpisy().forEach(function(w){if(w.auto===auto&&+w.km>0&&w.data<d&&(!b||w.data>b.data||(w.data===b.data&&+w.km>b.km)))b={km:+w.km,data:w.data,typ:w.typ}});cb(b)});
+}
+function szybkiStart(p){
+  var d=$("dzien").value;poprzedni(curAuto(),d,function(r){p.prev=r;if(pending!==p||!$("szybki")||!r)return;
+    $("zfoto").classList.remove("pri");$("szybki").innerHTML='<div class="alert ok" style="margin:0 0 4px"><div style="font-size:15px;color:var(--ink)">Ostatni zapisany stan licznika:<br><b style="font-size:22px">'+tys(r.km)+' km</b> <span class="d">('+(r.typ==="koniec"?"koniec ":"")+esc(r.data)+')</span></div><button class="pri" id="takSame" style="width:100%;margin-top:10px">Zgadza się – zapisz start '+tys(r.km)+' km</button><p class="msg" style="margin:6px 0 0">Jeśli licznik pokazuje coś innego – zrób zdjęcie.</p></div>';
+    $("takSame").onclick=function(){var b=this;b.disabled=true;b.textContent="Zapisuję…";
+      var w={typ:"start",data:d,auto:curAuto(),km:String(r.km),foto:"",uwagi:"[start potwierdzony jak ostatni stan]"};
+      wyslij(w,function(){closeSheet();load();if(offline)render()},function(e){b.disabled=false;b.textContent="Nie zapisano: "+e})};
+  });
+}
 function opis(w){
   if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
   if(w.typ==="karta")return"karta kierowcy sczytana";
@@ -202,18 +355,30 @@ function opis(w){
   if(w.typ==="tank_poza")return[w.km?w.km+" km":"",w.litry?w.litry+" l":"",w.kwota?w.kwota+" zł":"",w.opis].filter(Boolean).join(" · ");
   if(w.typ==="wydatek"||w.typ==="problem"||w.typ==="uwagi")return[w.opis,w.kwota?w.kwota+" zł":""].filter(Boolean).join(" · ");
   if(w.typ==="nieob")return w.rodzaj+": "+w.od+" – "+w["do"]+(w.uwagi?" · "+w.uwagi:"");
-  return w.km+" km"+(w.litry?" · "+w.litry+" l":"");
+  return tys(w.km)+" km"+(w.litry?" · "+w.litry+" l":"");
 }
 function renderMies(){
-  var l=wpisy.slice().sort(function(a,b){return(b.data+b.zapisano).localeCompare(a.data+a.zapisano)});
-  $("mies").innerHTML=l.length?l.map(function(w){return'<div class="it"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+'</div></div>'+(w.mozna_usunac===true?'<button class="x" data-del="'+esc(w.id)+'">Usuń</button>':'')+'</div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
+  var l=wszystkieWpisy().slice().sort(function(a,b){return(b.data+(b.zapisano||b.czas||"")).localeCompare(a.data+(a.zapisano||a.czas||""))});
+  $("mies").innerHTML=l.length?l.map(function(w){
+    var btn=w.pend?'<button class="x" data-q="'+esc(w.id)+'">Usuń</button>':w.mozna_usunac===true?'<button class="x" data-del="'+esc(w.id)+'">Usuń</button>':'';
+    return'<div class="it'+(w.pend?' pend':'')+'"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+(w.pend?' · <span style="color:var(--warn)">'+(w.blad?'nie wysłano: '+esc(w.blad):'⏳ czeka na wysłanie')+'</span>':'')+'</div></div>'+btn+'</div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
 }
 $("mies").onclick=function(e){
+  var q=e.target.closest("[data-q]");if(q){if(q.dataset.c!=="1"){q.dataset.c="1";q.textContent="Na pewno?";setTimeout(function(){q.dataset.c="";q.textContent="Usuń"},3000);return}
+    ls(qKey(),kolejka().filter(function(x){return x.w.cid!==q.dataset.q}));render();return}
   var b=e.target.closest("[data-del]");if(!b)return;
   if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Na pewno?";setTimeout(function(){b.dataset.c="";b.textContent="Usuń"},3000);return}
-  b.disabled=true;run("usun",[PIN,b.dataset.del],load,function(e){b.textContent="Błąd";var p=document.createElement("div");p.className="msg err";p.style.gridColumn="1/-1";p.textContent=e;b.parentNode.appendChild(p)});
+  b.disabled=true;run("usun",[PIN,b.dataset.del],function(){load();setTimeout(odswiezUrlop,1500)},function(e){b.textContent="Błąd";var p=document.createElement("div");p.className="msg err";p.style.gridColumn="1/-1";p.textContent=e;b.parentNode.appendChild(p)});
 };
+function renderSum(){
+  var l=wszystkieWpisy().filter(function(w){return w.data&&w.data.slice(0,7)===mies}),dni={},km=0,k2=0;
+  l.forEach(function(w){if(w.typ==="start"||w.typ==="trasowka"||w.typ==="koniec")dni[w.data]=1;if(w.typ==="trasowka"&&w.kolko==2)k2++});
+  Object.keys(dni).forEach(function(d){var s=l.filter(function(w){return w.data===d&&w.typ==="start"})[0],k=l.filter(function(w){return w.data===d&&w.typ==="koniec"})[0];if(s&&k&&+k.km>+s.km)km+=+k.km-+s.km});
+  var n=Object.keys(dni).length;
+  $("sum").innerHTML=n?'<div><b>'+n+'</b><span>dni pracy</span></div><div><b>'+k2+'</b><span>drugich kółek</span></div><div><b>'+tys(km)+'</b><span>km w miesiącu</span></div>':'';
+}
 
+/* ---------- zdjęcia ---------- */
 function shrink(file,cb){
   var img=new Image(),u=URL.createObjectURL(file);
   img.onload=function(){var sc=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement("canvas");
@@ -221,13 +386,31 @@ function shrink(file,cb){
     cb(c.toDataURL("image/jpeg",0.8));URL.revokeObjectURL(u)};
   img.onerror=function(){cb(null)};img.src=u;
 }
-$("cam").onchange=function(){
-  var f=$("cam").files[0];if(!f||!pending)return;
-  if(pending.inline){busy(true,"Przygotowuję zdjęcie…");shrink(f,function(d){busy(false);if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
-  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');busy(true,"Przygotowuję zdjęcie…");
-  shrink(f,function(d){if(!d){busy(false);$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
-    pending.foto=d;$("pv").src=d;formFor(pending.typ);ocr(pending.typ)});
-};
+/* data zrobienia zdjęcia z EXIF (DateTimeOriginal) → "RRRR-MM-DD GG:MM" albo "" */
+function exifCzas(file,cb){
+  if(!window.FileReader||!file.slice){cb("");return}
+  var r=new FileReader();r.onload=function(){try{
+    var v=new DataView(r.result);if(v.getUint16(0)!==0xFFD8){cb("");return}
+    var o=2;while(o<v.byteLength-4){var m=v.getUint16(o),len=v.getUint16(o+2);if(m===0xFFE1&&v.getUint32(o+4)===0x45786966){cb(tiff(v,o+10));return}o+=2+len}
+    cb("")}catch(e){cb("")}};
+  r.onerror=function(){cb("")};r.readAsArrayBuffer(file.slice(0,262144));
+  function tiff(v,t){var le=v.getUint16(t)===0x4949,u16=function(a){return v.getUint16(a,le)},u32=function(a){return v.getUint32(a,le)};
+    var best="";function ifd(a,szukaj){var n=u16(a);for(var i=0;i<n;i++){var e=a+2+i*12,tag=u16(e);
+      if(tag===0x8769&&szukaj)ifd(t+u32(e+8),false);
+      if(tag===0x9003||(tag===0x0132&&!best)){var s="",p=t+u32(e+8);for(var j=0;j<19;j++)s+=String.fromCharCode(v.getUint8(p+j));if(/^\d{4}:\d\d:\d\d \d\d:\d\d/.test(s)){var f=s.slice(0,4)+"-"+s.slice(5,7)+"-"+s.slice(8,10)+" "+s.slice(11,16);if(tag===0x9003||!best)best=f}}}}
+    ifd(t+u32(t+4),true);return best}
+}
+function zdjecie(f,zGalerii){
+  if(!f||!pending)return;
+  exifCzas(f,function(fc){if(!pending)return;pending.foto_czas=fc;pending.zGalerii=zGalerii;
+    if(pending.inline){busy(true,"Przygotowuję zdjęcie…");shrink(f,function(d){busy(false);if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
+    openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');busy(true,"Przygotowuję zdjęcie…");
+    shrink(f,function(d){if(!d){busy(false);$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
+      pending.foto=d;$("pv").src=d;formFor(pending.typ);ocr(pending.typ)});
+  });
+}
+$("cam").onchange=function(){zdjecie($("cam").files[0],false)};
+$("gal").onchange=function(){zdjecie($("gal").files[0],true)};
 function formFor(typ){
   var h;
   if(typ==="trasowka"||typ==="kolko2"){
@@ -239,23 +422,31 @@ function formFor(typ){
   }
   $("form").innerHTML=h+'<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>';
   $("anul").onclick=closeSheet;$("zap").onclick=function(){save(typ)};
+  if($("fkm"))$("fkm").oninput=function(){var z=$("zap");if(z.dataset.ok){z.dataset.ok="";z.textContent="Zapisz";msg($("fmsg"),"")}};
 }
+/* ostrzeżenia przed zapisem – drugi klik = zapisz mimo to */
+function ostrzez(b,fm,t){if(b.dataset.ok==="1")return false;b.dataset.ok="1";b.textContent="Zapisz mimo to";b.disabled=false;msg(fm,t,"w");return true}
 function save(typ){
   var b=$("zap"),fm=$("fmsg");b.disabled=true;
-  var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:""};
-  if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=normTR($("ftr").value);w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1}
+  var w={typ:typ==="kolko2"?"trasowka":typ,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:"",foto_czas:pending.foto_czas||""};
+  if(pending.zGalerii&&pending.foto_czas&&pending.foto_czas.slice(0,10)!==w.data){if(ostrzez(b,fm,"To zdjęcie jest z dnia "+pending.foto_czas.slice(0,10)+", a wpis dotyczy "+w.data+". Na pewno dobre zdjęcie?"))return}
+  if(typ==="trasowka"||typ==="kolko2"){w.nr_tr=normTR($("ftr").value);w.przejazd=$("fprz").value;w.kolko=typ==="kolko2"?2:1;if(pending.punkty)w.punkty=pending.punkty}
   else{w.km=String($("fkm").value).replace(/\D/g,"");
     if(!w.km){msg(fm,"Wpisz przebieg z licznika.",1);b.disabled=false;return}
     if(typ==="tank")w.litry=$("flit").value;
-    var st=dayEntries().filter(function(x){return x.typ==="start"})[0];
-    if(typ==="koniec"&&st&&+w.km<+st.km){msg(fm,"Koniec mniejszy niż start ("+st.km+") – sprawdź.",1);b.disabled=false;return}}
-  msg(fm,"Wysyłam…");
-  var gr=null;if(typ==="koniec"){var s0=dayEntries().filter(function(x){return x.typ==="start"})[0];if(s0&&+s0.km>0)gr=+w.km-+s0.km}
-  run("zapisz",[PIN,w],function(){closeSheet();load();if(gr!==null)gratulacje(gr)},function(e){msg(fm,"Nie zapisano: "+e+". Spróbuj ponownie.",1);b.disabled=false});
+    var st=dayEntries().filter(function(x){return x.typ==="start"})[0],km=+w.km;
+    if(typ==="koniec"&&st&&km<+st.km){msg(fm,"Koniec mniejszy niż start ("+tys(st.km)+") – sprawdź.",1);b.disabled=false;return}
+    if(typ==="koniec"&&st&&km-st.km>600&&ostrzez(b,fm,"Wychodzi "+tys(km-st.km)+" km w jeden dzień – na pewno dobrze odczytany licznik?"))return;
+    if(typ==="start"&&pending.prev){var pv=pending.prev,r=km-pv.km;
+      if(r<0&&ostrzez(b,fm,"Licznik mniejszy niż ostatni zapis ("+tys(pv.km)+" km, "+pv.data+"). Sprawdź odczyt."))return;
+      if(r>10&&ostrzez(b,fm,"Od ostatniego zapisu ("+tys(pv.km)+" km, "+pv.data+") auto przejechało "+tys(r)+" km. Jeśli licznik jest dobrze odczytany – zapisz, Bartek dostanie informację."))return}
+  }
+  b.disabled=true;msg(fm,"Wysyłam…");
+  var gr=null;if(typ==="koniec"&&st&&+st.km>0)gr=+w.km-+st.km;
+  wyslij(w,function(r){closeSheet();load();if(r&&r.offline)render();if(gr!==null)gratulacje(gr,r&&r.offline)},function(e){msg(fm,"Nie zapisano: "+e+". Spróbuj ponownie.",1);b.disabled=false});
 }
-function odm(n){n=Math.abs(n);var j=n%10,d=n%100;return n===1?"kilometr":(j>=2&&j<=4&&(d<12||d>14))?"kilometry":"kilometrów"}
-function gratulacje(km){
-  openSheet('<div style="text-align:center;padding:10px 0 4px"><div style="font-size:48px;line-height:1">🎉</div><h2 style="margin:10px 0 6px">Gratulacje!</h2><p style="font-size:20px;margin:0">Przejechałeś dziś <b>'+esc(String(km).replace(/\B(?=(\d{3})+(?!\d))/g," "))+' '+odm(km)+'</b>.</p></div><div class="acts"><button class="pri" id="okGr">OK</button></div>');
+function gratulacje(km,off){
+  openSheet('<div style="text-align:center;padding:10px 0 4px"><div style="font-size:48px;line-height:1">🎉</div><h2 style="margin:10px 0 6px">Gratulacje!</h2><p style="font-size:20px;margin:0">Przejechałeś dziś <b>'+esc(tys(km))+' '+odm(km)+'</b>.</p>'+(off?'<p class="msg">Wpis wyślę, gdy wróci zasięg.</p>':'')+'</div><div class="acts"><button class="pri" id="okGr">OK</button></div>');
   $("okGr").onclick=closeSheet;
 }
 $("absBtn").onclick=function(){
@@ -267,10 +458,10 @@ $("absBtn").onclick=function(){
   '<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
   $("anul").onclick=closeSheet;
   $("zap").onclick=function(){var od=$("nod").value,dd=$("ndo").value;if(!od||!dd||dd<od){msg($("fmsg"),"Sprawdź daty.",1);return}
-    $("zap").disabled=true;run("zapisz",[PIN,{typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value}],function(r){closeSheet();load();odswiezUrlop();if(r&&r.info){openSheet('<h2 style="margin-top:0">Urlop</h2><p>'+esc(r.info)+'</p><div class="acts"><button class="pri" id="okInfo">OK</button></div>');$("okInfo").onclick=closeSheet}},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+    $("zap").disabled=true;wyslij({typ:"nieob",data:od,od:od,"do":dd,rodzaj:$("nrodz").value,uwagi:$("nuw").value},function(r){closeSheet();load();if(r&&r.offline){render();return}odswiezUrlop();if(r&&r.info){openSheet('<h2 style="margin-top:0">Urlop</h2><p>'+esc(r.info)+'</p><div class="acts"><button class="pri" id="okInfo">OK</button></div>');$("okInfo").onclick=closeSheet}},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function dni(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)}
-function plus(d,n){var x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function plus(d,n){var x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return ymd(x)}
 function renderKarta(){var el=$("karta");if(!me)return;
   if(!me.karta){el.innerHTML='<div class="alert">W „Inne operacje” oznacz, kiedy ostatnio sczytałeś kartę kierowcy – po 28 dniach przypomnę o kolejnym sczytaniu.</div>';return}
   var n=dni(me.karta,today());
@@ -280,42 +471,43 @@ $("kartaBtn").onclick=function(){
   '<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
   $("anul").onclick=closeSheet;
   $("zap").onclick=function(){var d=$("kd").value;if(!d){msg($("fmsg"),"Podaj datę.",1);return}$("zap").disabled=true;
-    run("zapisz",[PIN,{typ:"karta",data:d}],function(){if(!me.karta||d>me.karta)me.karta=d;renderKarta();closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+    wyslij({typ:"karta",data:d},function(){if(!me.karta||d>me.karta)me.karta=d;var c=ls("gc_me");if(c){c.me.karta=me.karta;ls("gc_me",c)}renderKarta();closeSheet();load()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function curAuto(){var a=dayEntries().filter(function(w){return w.typ==="auto"});return a.length?a[a.length-1].auto:me.auto}
 function renderAuto(){var a=curAuto();$("autoDnia").innerHTML=a!==me.auto?'<div class="alert ok">Dziś jedziesz autem <b>'+esc(a)+'</b> (zmiana w „Inne operacje”).</div>':""}
-function poprzedniDzien(){var x=new Date();do{x.setDate(x.getDate()-1)}while(x.getDay()===0||x.getDay()===6);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
-function renderBraki(){var el=$("braki");el.innerHTML="";var d=poprzedniDzien();
+function poprzedniDzien(){var x=new Date();do{x.setDate(x.getDate()-1)}while(x.getDay()===0||x.getDay()===6);return ymd(x)}
+function renderBraki(){var el=$("braki");el.innerHTML="";var d=poprzedniDzien(),all=wszystkieWpisy();
   if(d.slice(0,7)!==mies)return;
-  if(!wpisy.some(function(w){return w.data<d}))return;
-  if(wpisy.some(function(w){return w.typ==="nieob"&&w.od<=d&&w["do"]>=d}))return;
-  var de=wpisy.filter(function(w){return w.data===d}),m=[];
+  if(!all.some(function(w){return w.data<d}))return;
+  if(all.some(function(w){return w.typ==="nieob"&&w.od<=d&&w["do"]>=d}))return;
+  var de=all.filter(function(w){return w.data===d}),m=[];
   if(!de.some(function(w){return w.typ==="start"}))m.push("licznika na start");
   if(!de.some(function(w){return w.typ==="trasowka"}))m.push("trasówki");
   if(!de.some(function(w){return w.typ==="koniec"}))m.push("licznika na koniec");
   if(!m.length)return;
   el.innerHTML='<button class="alert" id="brakBtn">'+esc(d)+': brakuje '+esc(m.join(", "))+'. Kliknij, żeby uzupełnić (albo zaznacz wolne).</button>';
-  $("brakBtn").onclick=function(){$("dzien").value=d;renderDay();window.scrollTo(0,0)}}
+  $("brakBtn").onclick=function(){$("dzien").value=d;render();window.scrollTo(0,0)}}
 $("inneBtn").onclick=function(){var o=$("inne").classList.toggle("hide");this.setAttribute("aria-expanded",String(!o));this.textContent=o?"Inne operacje ▾":"Inne operacje ▴"};
 $("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;var op=b.dataset.op;pending={typ:op,inline:true};
-  var foto='<button id="ifoto">'+(op==="tank_poza"?"Zdjęcie faktury":op==="wydatek"?"Dodaj zdjęcie (np. faktury)":"Dodaj zdjęcie")+'</button><img id="pvi" class="pvi hide" alt="Podgląd zdjęcia">';
+  var foto='<div class="acts" style="margin-top:8px"><button id="ifoto">'+(op==="tank_poza"?"Zdjęcie faktury":op==="wydatek"?"Dodaj zdjęcie (np. faktury)":"Dodaj zdjęcie")+'</button><button id="igal">Z galerii</button></div><img id="pvi" class="pvi hide" alt="Podgląd zdjęcia">';
   var h='<h2 style="margin-top:0">'+NAZWA[op]+'</h2><p class="msg">Dzień: '+esc($("dzien").value)+'</p>';
   if(op==="auto"){h+='<div class="f"><label for="oauto">Którym autem jedziesz</label><select id="oauto">'+AUTA.map(function(a){return'<option'+(a===curAuto()?" selected":"")+'>'+a+'</option>'}).join("")+'<option value="">Inne auto…</option></select></div><div class="f hide" id="oinnew"><label for="oinne">Numer rejestracyjny</label><input id="oinne" autocapitalize="characters"></div>'}
   else if(op==="tank_poza"){h+=foto+'<div class="row2"><div class="f"><label for="okm">Przebieg (km)</label><input id="okm" inputmode="numeric"></div><div class="f"><label for="olit">Litry</label><input id="olit" inputmode="decimal"></div></div><div class="row2"><div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div><div class="f"><label for="oop">Stacja / uwagi</label><input id="oop"></div></div>'}
   else{h+='<div class="f"><label for="oop">'+(op==="problem"?"Co się stało":op==="uwagi"?"Uwagi / dodatkowe informacje":"Za co (np. myjnia, parking, żarówka)")+'</label><textarea id="oop"></textarea></div>'+(op==="wydatek"?'<div class="f"><label for="okw">Kwota brutto (zł)</label><input id="okw" inputmode="decimal"></div>':"")+foto}
   openSheet(h+'<div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
   if($("ifoto"))$("ifoto").onclick=function(){$("cam").value="";$("cam").click()};
+  if($("igal"))$("igal").onclick=function(){$("gal").value="";$("gal").click()};
   if($("oauto"))$("oauto").onchange=function(){$("oinnew").classList.toggle("hide",this.value!=="")};
   $("anul").onclick=closeSheet;
-  $("zap").onclick=function(){var fm=$("fmsg"),w={typ:op,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:""};
+  $("zap").onclick=function(){var fm=$("fmsg"),w={typ:op,data:$("dzien").value,auto:curAuto(),foto:pending.foto?pending.foto.split(",")[1]:"",foto_czas:pending.foto_czas||""};
     if(op==="auto"){w.auto=($("oauto").value||$("oinne").value).trim().toUpperCase().replace(/\s+/g,"");if(!w.auto){msg(fm,"Wpisz numer rejestracyjny.",1);return}}
     else if(op==="tank_poza"){if(!pending.foto){msg(fm,"Zrób zdjęcie faktury.",1);return}w.km=String($("okm").value).replace(/\D/g,"");w.litry=$("olit").value;w.kwota=$("okw").value;w.opis=$("oop").value;if(!w.km||!w.litry){msg(fm,"Wpisz przebieg i litry.",1);return}}
     else{w.opis=$("oop").value.trim();if(op==="wydatek")w.kwota=$("okw").value;if(!w.opis){msg(fm,"Opisz krótko.",1);return}}
     $("zap").disabled=true;msg(fm,"Wysyłam…");
-    run("zapisz",[PIN,w],function(){closeSheet();load()},function(e){msg(fm,"Nie zapisano: "+e,1);$("zap").disabled=false})};
+    wyslij(w,function(r){closeSheet();load();if(r&&r.offline)render()},function(e){msg(fm,"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function normTR(v){var n=String(v||"").toUpperCase().replace(/\s/g,"");if(/^\d{7}$/.test(n))n="TR0"+n;else if(/^\d{8}$/.test(n))n="TR"+n;return n}
-function ostatniKm(){var a=curAuto(),k=0;wpisy.forEach(function(w){if(w.auto===a&&+w.km>k)k=+w.km});return k}
+function ostatniKm(){var a=curAuto(),k=0;wszystkieWpisy().forEach(function(w){if(w.auto===a&&+w.km>k)k=+w.km});return k}
 var busyT=null;
 function busy(on,t){var b=document.getElementById("busy");clearTimeout(busyT);
   if(on){document.getElementById("busyT").textContent=t||"Odczytuję zdjęcie…";b.classList.remove("hide");if(document.activeElement)document.activeElement.blur();busyT=setTimeout(function(){busy(false)},45000)}
@@ -324,17 +516,17 @@ function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto){busy(false);re
   run("odczytaj",[PIN,p.foto.split(",")[1]],function(t){busy(false);if(pending!==p)return;t=String(t||"");
     if(typ==="trasowka"||typ==="kolko2"){var r=t.match(/TR\s*0?\s*(\d{7,8})/i);if(r&&$("ftr")&&!$("ftr").value)$("ftr").value=normTR(r[1]);
       if($("fprz")){if(/odbi[oó]r/i.test(t))$("fprz").value="Odbiory";else if(/dystryb/i.test(t))$("fprz").value="Dystrybucja"}
+      var nr={},x,re=/(?:^|\D)(1\d{9})(?!\d)/g;while((x=re.exec(t)))nr[x[1]]=1;p.punkty=Object.keys(nr).length||0;
       msg(m,r?"Odczytano numer trasówki – sprawdź i zapisz.":"Nie odczytałem numeru – możesz wpisać ręcznie albo zapisać bez numeru.",!r);return}
-    if(!$("fkm"))return;var last=ostatniKm(),c=[],x,re=/(?:^|[^\d])(\d{1,3}(?: \d{3})+|\d{5,7})(?:[,.]\d)?(?!\d)/g;
-    while((x=re.exec(t))){var n=+x[1].replace(/ /g,"");if(n>=10000&&n<=3000000)c.push(n)}
+    if(!$("fkm"))return;var last=ostatniKm(),c=[],re2=/(?:^|[^\d])(\d{1,3}(?: \d{3})+|\d{5,7})(?:[,.]\d)?(?!\d)/g;
+    while((x=re2.exec(t))){var n=+x[1].replace(/ /g,"");if(n>=10000&&n<=3000000)c.push(n)}
     var best=null;if(last){c.filter(function(n){return n>=last-5&&n<=last+2000}).forEach(function(n){if(best===null||Math.abs(n-last)<Math.abs(best-last))best=n})}
     if(best===null&&c.length)best=Math.max.apply(null,c);
-    if(best!==null&&!$("fkm").value){$("fkm").value=best;msg(m,"Odczytano "+best+" km – sprawdź i zapisz.")}else msg(m,"Nie odczytałem licznika – wpisz ręcznie.",1)},
-  function(){busy(false);if(pending===p)msg(m,"Nie udało się odczytać – wpisz ręcznie.",1)})}
+    if(best!==null&&!$("fkm").value){$("fkm").value=best;msg(m,"Odczytano "+tys(best)+" km – sprawdź i zapisz.")}else msg(m,"Nie odczytałem licznika – wpisz ręcznie.",1)},
+  function(e,net){busy(false);if(pending===p)msg(m,net?"Brak zasięgu – wpisz przebieg ręcznie, zdjęcie zapiszę.":"Nie udało się odczytać – wpisz ręcznie.",1)})}
 function renderUrlop(){var el=$("urlopInfo");if(!me||me.urlop===null||me.urlop===undefined||me.urlop===""){el.classList.add("hide");return}
   var n=+me.urlop;el.textContent=n>=0?"Pozostałe dni urlopowe: "+n:"Pozostałe dni urlopowe: 0 (ponad limit o "+(-n)+")";el.classList.remove("hide")}
-function odswiezUrlop(){run("zaloguj",[PIN],function(k){me.urlop=k.urlop;me.karta=k.karta;renderUrlop()},function(){})}
-$("mies").addEventListener("click",function(e){if(e.target.closest("[data-del]"))setTimeout(odswiezUrlop,4000)});
+function odswiezUrlop(){run("zaloguj",[PIN],function(k){me.urlop=k.urlop;me.karta=k.karta;ls("gc_me",{pin:PIN,me:me});renderUrlop()},function(){})}
 function openSheet(h){$("panel").innerHTML=h;$("sheet").classList.add("on")}
 function closeSheet(){$("sheet").classList.remove("on");pending=null}
 $("sheet").onclick=function(e){if(e.target.id==="sheet")closeSheet()};

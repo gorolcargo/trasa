@@ -250,7 +250,13 @@ function save(typ){
     var st=dayEntries().filter(function(x){return x.typ==="start"})[0];
     if(typ==="koniec"&&st&&+w.km<+st.km){msg(fm,"Koniec mniejszy niż start ("+st.km+") – sprawdź.",1);b.disabled=false;return}}
   msg(fm,"Wysyłam…");
-  run("zapisz",[PIN,w],function(){closeSheet();load()},function(e){msg(fm,"Nie zapisano: "+e+". Spróbuj ponownie.",1);b.disabled=false});
+  var gr=null;if(typ==="koniec"){var s0=dayEntries().filter(function(x){return x.typ==="start"})[0];if(s0&&+s0.km>0)gr=+w.km-+s0.km}
+  run("zapisz",[PIN,w],function(){closeSheet();load();if(gr!==null)gratulacje(gr)},function(e){msg(fm,"Nie zapisano: "+e+". Spróbuj ponownie.",1);b.disabled=false});
+}
+function odm(n){n=Math.abs(n);var j=n%10,d=n%100;return n===1?"kilometr":(j>=2&&j<=4&&(d<12||d>14))?"kilometry":"kilometrów"}
+function gratulacje(km){
+  openSheet('<div style="text-align:center;padding:10px 0 4px"><div style="font-size:48px;line-height:1">🎉</div><h2 style="margin:10px 0 6px">Gratulacje!</h2><p style="font-size:20px;margin:0">Przejechałeś dziś <b>'+esc(String(km).replace(/\B(?=(\d{3})+(?!\d))/g," "))+' '+odm(km)+'</b>.</p></div><div class="acts"><button class="pri" id="okGr">OK</button></div>');
+  $("okGr").onclick=closeSheet;
 }
 $("absBtn").onclick=function(){
   var d=$("dzien").value;

@@ -178,8 +178,10 @@ var IC={
  trasowka:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>',
  tank:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h14M15 9h2l2 2v6a1.5 1.5 0 003 0V8l-3-3"/><path d="M8 7h4"/></svg>',
  kolko2:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h2.5a1.5 1.5 0 010 3H9v4h4"/></svg>',
- koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>'};
-var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda",uwagi:"Uwagi"};
+ koniec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l-4-4M8 5h8"/></svg>',
+ deklaracja:'<svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2"/><path d="M8 13l3 3 5-6"/></svg>'};
+var NAZWA={start:"Licznik – start",trasowka:"Trasówka",tank:"Tankowanie",koniec:"Licznik – koniec",nieob:"Nieobecność",karta:"Sczytanie karty",kolko2:"2. kółko – trasówka",auto:"Inne auto",tank_poza:"Tankowanie poza flotą",wydatek:"Wydatek",problem:"Problem / szkoda",uwagi:"Uwagi",deklaracja:"Deklarowane km"};
+function deklaruje(){return me&&me.imie==="Damian"}
 var AUTA=["GDA6338A","CRAVN86","CRA7A48","CRAXR43"];
 var PIN=null,me=null,wpisy=[],mies="",pending=null,offline=false;
 
@@ -293,6 +295,7 @@ function renderKaf(){
       (tr2.length?li(true,'2. kółko '+tr2.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')}).join(", ")):'')+
       tk.map(function(t){return li(true,'Tankowanie '+godz(t)+' · '+tys(t.km)+' km'+(t.litry?' · '+esc(t.litry)+' l':''))}).join("")+
       li(!!ko,ko?'Koniec '+godz(ko)+' · '+tys(ko.km)+' km':'Brak licznika na koniec')+
+      by("deklaracja").slice(-1).map(function(x){return'<li>Deklarowane: <b>'+tys(x.km)+' km</b>'+(st&&ko?' (licznik '+tys(+ko.km-+st.km)+' km)':'')+'</li>'}).join("")+
       inne.map(function(w){return'<li>'+NAZWA[w.typ]+': '+esc(opis(w))+'</li>'}).join("");
     var km=st&&ko?(+ko.km-+st.km):null,cz="";
     if(st&&ko&&st.czas&&ko.czas){var m=(new Date(ko.czas.replace(" ","T"))-new Date(st.czas.replace(" ","T")))/60000;if(m>0)cz=Math.floor(m/60)+" h "+p2(Math.round(m%60))+" min"}
@@ -333,13 +336,14 @@ function renderDay(){
    {typ:"start",done:!!st,sub:st?tys(st.km)+" km":"Zdjęcie licznika przed wyjazdem"},
    {typ:"trasowka",done:tr1.length>0,sub:tr1.length?trs(tr1):"Zdjęcie trasówki – 1. kółko"},
    {typ:"koniec",done:!!ko,sub:ko?tys(ko.km)+" km"+(st?" · dziś "+tys(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
+  if(deklaruje()){var dk=by("deklaracja").slice(-1)[0];core.push({typ:"deklaracja",done:!!dk,sub:dk?tys(dk.km)+" km zadeklarowane":"Ile km zgłosiłeś kierownikowi"})}
   var nDone=core.filter(function(s){return s.done}).length,teraz=core.filter(function(s){return!s.done})[0],potem=core.filter(function(s){return!s.done&&s!==teraz});
   function btn(s,cls,kick){return'<button class="step '+cls+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow">'+(kick?'<span class="kick">'+kick+'</span>':'')+'<span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}
   var zrobione=core.filter(function(s){return s.done}).concat(
     tr2.length?[{typ:"kolko2",done:true,sub:trs(tr2)}]:[],
     tk.length?[{typ:"tank",done:true,sub:tk.map(function(t){return tys(t.km)+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")}]:[]);
   var h=nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"";
-  h+='<div class="prog"><div class="bar"><i style="width:'+Math.round(nDone/3*100)+'%"></i></div><span>'+nDone+' z 3</span></div>';
+  h+='<div class="prog"><div class="bar"><i style="width:'+Math.round(nDone/core.length*100)+'%"></i></div><span>'+nDone+' z '+core.length+'</span></div>';
   h+=zrobione.map(function(s){return btn(s,"mini")}).join("");
   if(teraz)h+=btn(teraz,"teraz","Teraz");
   else h+='<div class="step teraz koniecDnia"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span><span class="grow"><span class="t">Dzień zamknięty</span><br><span class="s">'+(st&&ko?"Przejechane dziś: "+tys(ko.km-st.km)+" km":"Wszystko wpisane")+'</span></span></div>';
@@ -351,6 +355,7 @@ function renderDay(){
 var LICZNIK=["start","tank","koniec"];
 $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};
   if(pending.typ==="trasowka"||pending.typ==="kolko2"){$("cam").value="";$("cam").click();return}
+  if(pending.typ==="deklaracja"){formDeklaracja();return}
   openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><div id="szybki"></div><div class="acts"><button class="pri" id="zfoto">Zrób zdjęcie</button><button id="zgal">Z galerii</button><button id="zrecz" style="flex-basis:100%">Wpisz ręcznie</button></div><div id="form"></div>');
   $("zfoto").onclick=function(){$("cam").value="";$("cam").click()};
   $("zgal").onclick=function(){$("gal").value="";$("gal").click()};
@@ -359,7 +364,7 @@ $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pendin
 };
 /* poprzedni stan licznika auta (z serwera – od wszystkich kierowców; bez zasięgu – z telefonu) */
 function poprzedni(auto,d,cb){
-  run("licznik",[PIN,auto,d],function(r){cb(r)},function(){var b=null;wszystkieWpisy().forEach(function(w){if(w.auto===auto&&+w.km>0&&w.data<d&&(!b||w.data>b.data||(w.data===b.data&&+w.km>b.km)))b={km:+w.km,data:w.data,typ:w.typ}});cb(b)});
+  run("licznik",[PIN,auto,d],function(r){cb(r)},function(){var b=null;wszystkieWpisy().forEach(function(w){if(w.auto===auto&&w.typ!=="deklaracja"&&+w.km>0&&w.data<d&&(!b||w.data>b.data||(w.data===b.data&&+w.km>b.km)))b={km:+w.km,data:w.data,typ:w.typ}});cb(b)});
 }
 function szybkiStart(p){
   var d=$("dzien").value;poprzedni(curAuto(),d,function(r){p.prev=r;if(pending!==p||!$("szybki")||!r)return;
@@ -372,6 +377,7 @@ function szybkiStart(p){
 function opis(w){
   if(w.typ==="trasowka")return[w.nr_tr,w.kolko>1?"2. kółko":"1. kółko",w.przejazd].filter(Boolean).join(" · ");
   if(w.typ==="karta")return"karta kierowcy sczytana";
+  if(w.typ==="deklaracja")return"zadeklarowane "+tys(w.km)+" km";
   if(w.typ==="auto")return"jedzie autem "+w.auto;
   if(w.typ==="tank_poza")return[w.km?w.km+" km":"",w.litry?w.litry+" l":"",w.kwota?w.kwota+" zł":"",w.opis].filter(Boolean).join(" · ");
   if(w.typ==="wydatek"||w.typ==="problem"||w.typ==="uwagi")return[w.opis,w.kwota?w.kwota+" zł":""].filter(Boolean).join(" · ");
@@ -528,7 +534,16 @@ $("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;v
     wyslij(w,function(r){closeSheet();load();if(r&&r.offline)render()},function(e){msg(fm,"Nie zapisano: "+e,1);$("zap").disabled=false})};
 };
 function normTR(v){var n=String(v||"").toUpperCase().replace(/\s/g,"");if(/^\d{7}$/.test(n))n="TR0"+n;else if(/^\d{8}$/.test(n))n="TR"+n;return n}
-function ostatniKm(){var a=curAuto(),k=0;wszystkieWpisy().forEach(function(w){if(w.auto===a&&+w.km>k)k=+w.km});return k}
+function ostatniKm(){var a=curAuto(),k=0;wszystkieWpisy().forEach(function(w){if(w.auto===a&&w.typ!=="deklaracja"&&+w.km>k)k=+w.km});return k}
+function formDeklaracja(){
+  var d=$("dzien").value,de=dayEntries(),st=de.filter(function(w){return w.typ==="start"})[0],ko=de.filter(function(w){return w.typ==="koniec"})[0],dk=de.filter(function(w){return w.typ==="deklaracja"}).slice(-1)[0];
+  var licz=st&&ko?(+ko.km-+st.km):null;
+  openSheet('<h2 style="margin-top:0">Deklarowane km</h2><p class="msg">'+(licz!==null?'Z licznika wychodzi dziś <b>'+tys(licz)+' km</b>.':'Dzień: '+esc(d))+'</p><div class="f"><label for="dkm">Ile km zadeklarowałeś kierownikowi</label><input id="dkm" inputmode="numeric" value="'+(dk?esc(dk.km):licz!==null?licz:"")+'"></div><div class="acts"><button id="anul">Anuluj</button><button class="pri" id="zap">Zapisz</button></div><p class="msg" id="fmsg"></p>');
+  $("anul").onclick=closeSheet;
+  $("zap").onclick=function(){var km=String($("dkm").value).replace(/\D/g,"");if(!km){msg($("fmsg"),"Wpisz liczbę km.",1);return}
+    $("zap").disabled=true;msg($("fmsg"),"Wysyłam…");
+    wyslij({typ:"deklaracja",data:d,auto:curAuto(),km:km},function(r){closeSheet();load();if(r&&r.offline)render()},function(e){msg($("fmsg"),"Nie zapisano: "+e,1);$("zap").disabled=false})};
+}
 var busyT=null;
 function busy(on,t){var b=document.getElementById("busy");clearTimeout(busyT);
   if(on){document.getElementById("busyT").textContent=t||"Odczytuję zdjęcie…";b.classList.remove("hide");if(document.activeElement)document.activeElement.blur();busyT=setTimeout(function(){busy(false)},45000)}

@@ -64,6 +64,9 @@ td a{color:var(--acc)}
 textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;min-height:90px}
 button.alert{width:100%;text-align:left;color:var(--ink)}
 .urlop{margin:24px 0 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.busy{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-weight:700;font-size:18px;text-align:center;padding:20px;touch-action:none}
+.busy .spin{width:56px;height:56px;border:6px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .hide{display:none!important}
 </style>
 </head>
@@ -220,9 +223,9 @@ function shrink(file,cb){
 }
 $("cam").onchange=function(){
   var f=$("cam").files[0];if(!f||!pending)return;
-  if(pending.inline){shrink(f,function(d){if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
-  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');
-  shrink(f,function(d){if(!d){$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
+  if(pending.inline){busy(true,"Przygotowuję zdjęcie…");shrink(f,function(d){busy(false);if(!d)return;pending.foto=d;var p=$("pvi");p.src=d;p.classList.remove("hide");$("ifoto").textContent="Zmień zdjęcie"});return}
+  openSheet('<h2 style="margin-top:0">'+NAZWA[pending.typ]+'</h2><img id="pv" alt="Podgląd zdjęcia"><div id="form"><p class="msg">Przygotowuję zdjęcie…</p></div>');busy(true,"Przygotowuję zdjęcie…");
+  shrink(f,function(d){if(!d){busy(false);$("form").innerHTML='<p class="msg err">Nie mogę otworzyć zdjęcia. Spróbuj jeszcze raz.</p>';return}
     pending.foto=d;$("pv").src=d;formFor(pending.typ);ocr(pending.typ)});
 };
 function formFor(typ){
@@ -307,8 +310,12 @@ $("inne").onclick=function(e){var b=e.target.closest("[data-op]");if(!b)return;v
 };
 function normTR(v){var n=String(v||"").toUpperCase().replace(/\s/g,"");if(/^\d{7}$/.test(n))n="TR0"+n;else if(/^\d{8}$/.test(n))n="TR"+n;return n}
 function ostatniKm(){var a=curAuto(),k=0;wpisy.forEach(function(w){if(w.auto===a&&+w.km>k)k=+w.km});return k}
-function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto)return;msg(m,"Odczytuję zdjęcie…");var p=pending;
-  run("odczytaj",[PIN,p.foto.split(",")[1]],function(t){if(pending!==p)return;t=String(t||"");
+var busyT=null;
+function busy(on,t){var b=document.getElementById("busy");clearTimeout(busyT);
+  if(on){document.getElementById("busyT").textContent=t||"Odczytuję zdjęcie…";b.classList.remove("hide");if(document.activeElement)document.activeElement.blur();busyT=setTimeout(function(){busy(false)},45000)}
+  else b.classList.add("hide")}
+function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto){busy(false);return}msg(m,"Odczytuję zdjęcie…");busy(true,"Odczytuję zdjęcie…");var p=pending;
+  run("odczytaj",[PIN,p.foto.split(",")[1]],function(t){busy(false);if(pending!==p)return;t=String(t||"");
     if(typ==="trasowka"||typ==="kolko2"){var r=t.match(/TR\s*0?\s*(\d{7,8})/i);if(r&&$("ftr")&&!$("ftr").value)$("ftr").value=normTR(r[1]);
       if($("fprz")){if(/odbi[oó]r/i.test(t))$("fprz").value="Odbiory";else if(/dystryb/i.test(t))$("fprz").value="Dystrybucja"}
       msg(m,r?"Odczytano numer trasówki – sprawdź i zapisz.":"Nie odczytałem numeru – możesz wpisać ręcznie albo zapisać bez numeru.",!r);return}
@@ -317,7 +324,7 @@ function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto)return;msg(m,"O
     var best=null;if(last){c.filter(function(n){return n>=last-5&&n<=last+2000}).forEach(function(n){if(best===null||Math.abs(n-last)<Math.abs(best-last))best=n})}
     if(best===null&&c.length)best=Math.max.apply(null,c);
     if(best!==null&&!$("fkm").value){$("fkm").value=best;msg(m,"Odczytano "+best+" km – sprawdź i zapisz.")}else msg(m,"Nie odczytałem licznika – wpisz ręcznie.",1)},
-  function(){if(pending===p)msg(m,"Nie udało się odczytać – wpisz ręcznie.",1)})}
+  function(){busy(false);if(pending===p)msg(m,"Nie udało się odczytać – wpisz ręcznie.",1)})}
 function renderUrlop(){var el=$("urlopInfo");if(!me||me.urlop===null||me.urlop===undefined||me.urlop===""){el.classList.add("hide");return}
   var n=+me.urlop;el.textContent=n>=0?"Pozostałe dni urlopowe: "+n:"Pozostałe dni urlopowe: 0 (ponad limit o "+(-n)+")";el.classList.remove("hide")}
 function odswiezUrlop(){run("zaloguj",[PIN],function(k){me.urlop=k.urlop;me.karta=k.karta;renderUrlop()},function(){})}
@@ -327,5 +334,6 @@ function closeSheet(){$("sheet").classList.remove("on");pending=null}
 $("sheet").onclick=function(e){if(e.target.id==="sheet")closeSheet()};
 })();
 </script>
+<div id="busy" class="busy hide" role="alert" aria-live="assertive"><div class="spin"></div><div id="busyT">Odczytuję zdjęcie…</div><div style="font-weight:400;font-size:14px;opacity:.85">Poczekaj chwilę, nic nie klikaj</div></div>
 </body>
 </html>

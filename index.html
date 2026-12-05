@@ -206,12 +206,12 @@ function opis(w){
 }
 function renderMies(){
   var l=wpisy.slice().sort(function(a,b){return(b.data+b.zapisano).localeCompare(a.data+a.zapisano)});
-  $("mies").innerHTML=l.length?l.map(function(w){return'<div class="it"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+'</div></div><button class="x" data-del="'+esc(w.id)+'">Usuń</button></div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
+  $("mies").innerHTML=l.length?l.map(function(w){return'<div class="it"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+'</div></div>'+(w.mozna_usunac===true?'<button class="x" data-del="'+esc(w.id)+'">Usuń</button>':'')+'</div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
 }
 $("mies").onclick=function(e){
   var b=e.target.closest("[data-del]");if(!b)return;
   if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Na pewno?";setTimeout(function(){b.dataset.c="";b.textContent="Usuń"},3000);return}
-  b.disabled=true;run("usun",[PIN,b.dataset.del],load,function(){b.textContent="Błąd"});
+  b.disabled=true;run("usun",[PIN,b.dataset.del],load,function(e){b.textContent="Błąd";var p=document.createElement("div");p.className="msg err";p.style.gridColumn="1/-1";p.textContent=e;b.parentNode.appendChild(p)});
 };
 
 function shrink(file,cb){

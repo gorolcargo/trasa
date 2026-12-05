@@ -343,7 +343,7 @@ function renderDay(){
   h+=zrobione.map(function(s){return btn(s,"mini")}).join("");
   if(teraz)h+=btn(teraz,"teraz","Teraz");
   else h+='<div class="step teraz koniecDnia"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span><span class="grow"><span class="t">Dzień zamknięty</span><br><span class="s">'+(st&&ko?"Przejechane dziś: "+tys(ko.km-st.km)+" km":"Wszystko wpisane")+'</span></span></div>';
-  if(potem.length)h+='<div class="lbl">Potem – możesz też zrobić od razu</div>'+potem.map(function(s){return btn(s,"mini")}).join("");
+  if(potem.length)h+='<div class="lbl">Potem</div>'+potem.map(function(s){return btn(s,"mini")}).join("");
   h+='<div class="opt"><button class="step" data-typ="tank"><span class="t">⛽ Tankowałem</span></button><button class="step" data-typ="kolko2"><span class="t">↻ 2. kółko</span></button></div>';
   renderAuto();
   $("day").innerHTML=h;

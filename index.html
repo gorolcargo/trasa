@@ -41,6 +41,17 @@ button:disabled{opacity:.5}
 .step.done .ic{background:var(--ok)}
 .step .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
 .step .grow{flex:1}
+.day{padding-left:0}.day::before,.day .step::before{display:none}
+.prog{display:flex;align-items:center;gap:8px;margin:2px 0 12px}.prog .bar{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog .bar i{display:block;height:6px;border-radius:3px;background:var(--ok)}.prog span{font-size:13px;color:var(--mute);white-space:nowrap}
+.step.mini{min-height:46px;padding:8px 12px;margin-bottom:6px;border-radius:10px;gap:10px}.step.mini .t{font-size:18px}.step.mini .s{font-size:13px}
+.step.mini .ic{width:32px;height:32px;border-radius:8px}.step.mini .ic svg{width:18px;height:18px}
+.step.done.mini{background:rgba(29,107,58,.10);border-color:transparent}
+.step.teraz{background:var(--acc);border-color:var(--acc);color:#fff;padding:18px 16px;min-height:100px;margin:4px 0 6px}
+.step.teraz .t{font-size:28px}.step.teraz .s{color:#fde3da;font-size:15px}.step.teraz .ic{background:rgba(255,255,255,.22);width:52px;height:52px}
+.step .kick{display:block;font-size:13px;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.step.koniecDnia{background:var(--ok);border-color:var(--ok);color:#fff}.step.koniecDnia .s{color:#e4f3ea}.step.koniecDnia .ic{background:rgba(255,255,255,.22)}
+.lbl{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.opt{display:flex;gap:8px;margin:12px 0 4px}.opt .step{flex:1;justify-content:center;border-style:dashed;min-height:50px;margin:0;padding:8px}.opt .step .t{font-size:17px}
 .abs{width:100%;margin-top:4px;border-style:dashed}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.on{display:flex}
@@ -315,17 +326,27 @@ function render(){renderDay();renderMies();renderBraki();renderSum();pokazNet()}
 $("dzien").onchange=function(){if($("dzien").value.slice(0,7)!==mies)load();else render()};
 function dayEntries(){var d=$("dzien").value;return wszystkieWpisy().filter(function(w){return w.data===d})}
 function renderDay(){
-  var de=dayEntries();function by(t){return de.filter(function(w){return w.typ===t})}
-  var tr=by("trasowka"),tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2}),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=wszystkieWpisy().filter(function(w){return w.typ==="nieob"&&w.od<=$("dzien").value&&w["do"]>=$("dzien").value});
-  var steps=[
+  var d=$("dzien").value,de=dayEntries();function by(t){return de.filter(function(w){return w.typ===t})}
+  var tr=by("trasowka"),tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2}),tk=by("tank"),st=by("start")[0],ko=by("koniec")[0],nb=wszystkieWpisy().filter(function(w){return w.typ==="nieob"&&w.od<=d&&w["do"]>=d});
+  function trs(l){return l.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · ")}
+  var core=[
    {typ:"start",done:!!st,sub:st?tys(st.km)+" km":"Zdjęcie licznika przed wyjazdem"},
-   {typ:"trasowka",done:tr1.length>0,sub:tr1.length?tr1.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Zdjęcie trasówki – 1. kółko"},
-   {typ:"kolko2",done:tr2.length>0,sub:tr2.length?tr2.map(function(t){return(t.nr_tr||"zdjęcie zapisane")+(t.przejazd?" · "+t.przejazd:"")}).join(" · "):"Jedziesz drugie kółko? Zrób zdjęcie drugiej trasówki"},
-   {typ:"tank",done:tk.length>0,sub:tk.length?tk.map(function(t){return tys(t.km)+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")+" — dodaj":"Zdjęcie licznika przy tankowaniu"},
+   {typ:"trasowka",done:tr1.length>0,sub:tr1.length?trs(tr1):"Zdjęcie trasówki – 1. kółko"},
    {typ:"koniec",done:!!ko,sub:ko?tys(ko.km)+" km"+(st?" · dziś "+tys(ko.km-st.km)+" km":""):"Zdjęcie licznika po trasie"}];
+  var nDone=core.filter(function(s){return s.done}).length,teraz=core.filter(function(s){return!s.done})[0],potem=core.filter(function(s){return!s.done&&s!==teraz});
+  function btn(s,cls,kick){return'<button class="step '+cls+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow">'+(kick?'<span class="kick">'+kick+'</span>':'')+'<span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}
+  var zrobione=core.filter(function(s){return s.done}).concat(
+    tr2.length?[{typ:"kolko2",done:true,sub:trs(tr2)}]:[],
+    tk.length?[{typ:"tank",done:true,sub:tk.map(function(t){return tys(t.km)+" km"+(t.litry?", "+t.litry+" l":"")}).join(" · ")}]:[]);
+  var h=nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"";
+  h+='<div class="prog"><div class="bar"><i style="width:'+Math.round(nDone/3*100)+'%"></i></div><span>'+nDone+' z 3</span></div>';
+  h+=zrobione.map(function(s){return btn(s,"mini")}).join("");
+  if(teraz)h+=btn(teraz,"teraz","Teraz");
+  else h+='<div class="step teraz koniecDnia"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span><span class="grow"><span class="t">Dzień zamknięty</span><br><span class="s">'+(st&&ko?"Przejechane dziś: "+tys(ko.km-st.km)+" km":"Wszystko wpisane")+'</span></span></div>';
+  if(potem.length)h+='<div class="lbl">Potem – możesz też zrobić od razu</div>'+potem.map(function(s){return btn(s,"mini")}).join("");
+  h+='<div class="opt"><button class="step" data-typ="tank"><span class="t">⛽ Tankowałem</span></button><button class="step" data-typ="kolko2"><span class="t">↻ 2. kółko</span></button></div>';
   renderAuto();
-  $("day").innerHTML=(nb.length?'<div class="it" style="margin-bottom:10px"><div><b>'+esc(nb[0].rodzaj)+'</b><div class="d">'+esc(nb[0].od)+' – '+esc(nb[0]["do"])+'</div></div></div>':"")+
-   steps.map(function(s){return'<button class="step'+(s.done?" done":"")+'" data-typ="'+s.typ+'"><span class="ic">'+IC[s.typ]+'</span><span class="grow"><span class="t">'+NAZWA[s.typ]+'</span><br><span class="s">'+esc(s.sub)+'</span></span></button>'}).join("");
+  $("day").innerHTML=h;
 }
 var LICZNIK=["start","tank","koniec"];
 $("day").onclick=function(e){var b=e.target.closest(".step");if(!b)return;pending={typ:b.dataset.typ};

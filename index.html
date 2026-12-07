@@ -442,7 +442,7 @@ function formFor(typ){
   var h;
   if(typ==="trasowka"||typ==="kolko2"){
     h='<div class="f"><label for="ftr">Nr trasówki (odczytam ze zdjęcia – sprawdź)</label><input id="ftr" autocapitalize="characters"></div>'+
-      '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option>Dystrybucja</option><option>Odbiory</option></select></div>';
+      '<div class="f"><label for="fprz">Co wozisz na tym kółku</label><select id="fprz"><option selected>Dystrybucja</option><option>Odbiory</option></select></div>';
   }else{
     h='<div class="f"><label for="fkm">Przebieg z licznika (km)</label><input id="fkm" inputmode="numeric"></div>'+
       (typ==="tank"?'<div class="f"><label for="flit">Litry (opcjonalnie)</label><input id="flit" inputmode="decimal"></div>':"");
@@ -551,7 +551,6 @@ function busy(on,t){var b=document.getElementById("busy");clearTimeout(busyT);
 function ocr(typ){var m=$("fmsg");if(!m||!pending||!pending.foto){busy(false);return}msg(m,"Odczytuję zdjęcie…");busy(true,"Odczytuję zdjęcie…");var p=pending;
   run("odczytaj",[PIN,p.foto.split(",")[1]],function(t){busy(false);if(pending!==p)return;t=String(t||"");
     if(typ==="trasowka"||typ==="kolko2"){var r=t.match(/TR\s*0?\s*(\d{7,8})/i);if(r&&$("ftr")&&!$("ftr").value)$("ftr").value=normTR(r[1]);
-      if($("fprz")){if(/odbi[oó]r/i.test(t))$("fprz").value="Odbiory";else if(/dystryb/i.test(t))$("fprz").value="Dystrybucja"}
       var nr={},x,re=/(?:^|\D)(1\d{9})(?!\d)/g;while((x=re.exec(t)))nr[x[1]]=1;p.punkty=Object.keys(nr).length||0;
       msg(m,r?"Odczytano numer trasówki – sprawdź i zapisz.":"Nie odczytałem numeru – możesz wpisać ręcznie albo zapisać bez numeru.",!r);return}
     if(!$("fkm"))return;var last=ostatniKm(),c=[],re2=/(?:^|[^\d])(\d{1,3}(?: \d{3})+|\d{5,7})(?:[,.]\d)?(?!\d)/g;

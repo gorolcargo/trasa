@@ -152,7 +152,8 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
     </div>
     <div class="sum" id="sum"></div>
     <h2>Ten miesiąc</h2>
-    <div class="list" id="mies"><div class="empty">Wczytuję…</div></div>
+    <button class="more" id="miesBtn" aria-expanded="false">Pokaż zapisane wpisy ▾</button>
+    <div class="list hide" id="mies"><div class="empty">Wczytuję…</div></div>
     <p class="urlop hide" id="urlopInfo"></p>
     <p style="margin-top:24px"><button class="out" id="wyloguj">Wyloguj</button></p>
   </section>
@@ -386,10 +387,13 @@ function opis(w){
 }
 function renderMies(){
   var l=wszystkieWpisy().slice().sort(function(a,b){return(b.data+(b.zapisano||b.czas||"")).localeCompare(a.data+(a.zapisano||a.czas||""))});
-  $("mies").innerHTML=l.length?l.map(function(w){
+  miesBtnTxt(l.length);$("mies").innerHTML=l.length?l.map(function(w){
     var btn=w.pend?'<button class="x" data-q="'+esc(w.id)+'">Usuń</button>':w.mozna_usunac===true?'<button class="x" data-del="'+esc(w.id)+'">Usuń</button>':'';
     return'<div class="it'+(w.pend?' pend':'')+'"><div><b>'+esc(w.data)+' · '+NAZWA[w.typ]+'</b><div class="d">'+esc(opis(w))+(w.pend?' · <span style="color:var(--warn)">'+(w.blad?'nie wysłano: '+esc(w.blad):'⏳ czeka na wysłanie')+'</span>':'')+'</div></div>'+btn+'</div>'}).join(""):'<div class="empty">Brak wpisów w tym miesiącu.</div>';
 }
+var miesN=0;
+function miesBtnTxt(n){if(typeof n==="number")miesN=n;var o=!$("mies").classList.contains("hide");$("miesBtn").textContent=(o?"Schowaj":"Pokaż")+" zapisane wpisy ("+miesN+") "+(o?"▴":"▾");$("miesBtn").setAttribute("aria-expanded",String(o))}
+$("miesBtn").onclick=function(){$("mies").classList.toggle("hide");miesBtnTxt()};
 $("mies").onclick=function(e){
   var q=e.target.closest("[data-q]");if(q){if(q.dataset.c!=="1"){q.dataset.c="1";q.textContent="Na pewno?";setTimeout(function(){q.dataset.c="";q.textContent="Usuń"},3000);return}
     ls(qKey(),kolejka().filter(function(x){return x.w.cid!==q.dataset.q}));render();return}

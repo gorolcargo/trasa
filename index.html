@@ -90,6 +90,19 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
 .inst{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .inst img{width:36px;height:36px;border-radius:8px;flex:none}.inst .grow{flex:1}
 .inst button{min-height:36px;padding:4px 10px;font-size:14px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.kchips button{flex:1 1 40%}.kchips button.on{background:var(--ink);color:var(--bg)}
+.kalnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}.kalnav b{font-family:"Barlow Condensed",sans-serif;font-size:24px;text-transform:capitalize}.kalnav button{width:52px;font-size:22px;padding:0}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.kal .dn{font-size:12px;color:var(--mute);text-align:center;font-weight:600}
+.kal button{min-height:58px;padding:4px 2px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;font-weight:500}
+.kal button .n{font-weight:700;font-size:15px}.kal button .v{font-size:11px;line-height:1.15;text-align:center;color:var(--mute)}
+.kal button.km{border-color:var(--ok)}.kal button.km .v{color:var(--ok);font-weight:700;font-size:12px}
+.kal button.zle{border-color:var(--acc);background:rgba(232,70,28,.08)}.kal button.zle .v{color:var(--acc);font-weight:600}
+.kal button.nb{background:rgba(120,120,160,.15);border-color:transparent}
+.kal button.wk{opacity:.55}.kal button.fut{opacity:.35}
+.kal button.dzis{outline:2px solid var(--ink);outline-offset:1px}.kal button.sel{background:var(--ink);color:var(--bg)}.kal button.sel .v{color:var(--bg)}
+.lg{display:inline-block;padding:0 6px;border-radius:5px;font-size:12px;margin-left:4px}.lgz{border:1.5px solid var(--acc)}.lgn{background:rgba(120,120,160,.2)}.lgw{border:1.5px solid var(--warn)}
+.kal button.warn{border-color:var(--warn)}.kal button.warn .v{color:var(--warn);font-weight:600}
 .kaf{display:grid;gap:10px;margin-top:12px}
 .kf{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .kf.zle{border-color:var(--acc)}.kf.ok{border-color:var(--ok)}
@@ -122,14 +135,19 @@ button.alert{width:100%;text-align:left;color:var(--ink)}
   </section>
 
   <section id="adm" class="hide">
-    <h2>Dzień</h2>
-    <input type="date" id="adzien" aria-label="Dzień">
-    <div class="kaf" id="akaf"><div class="empty">Wczytuję…</div></div>
-    <button class="more" id="alistaBtn" aria-expanded="false">Wszystkie wpisy z miesiąca ▾</button>
-    <div id="alista" class="hide">
-      <div class="row2" style="margin-top:10px"><input type="month" id="amies" aria-label="Miesiąc"><select id="akier" aria-label="Kierowca"><option value="">Wszyscy</option></select></div>
-      <p class="msg" id="asum"></p>
-      <div class="scroll"><table><thead><tr><th>Data</th><th>Godz.</th><th>Kierowca</th><th>Auto</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+    <h2>Kierowca</h2>
+    <div class="kchips" id="akchips"><div class="empty">Wczytuję…</div></div>
+    <div id="akal" class="hide">
+      <div class="kalnav"><button id="aprev" aria-label="Poprzedni miesiąc">‹</button><b id="amiesT"></b><button id="anext" aria-label="Następny miesiąc">›</button></div>
+      <div class="kf"><div class="stat" id="asumK" style="margin-top:0"></div></div>
+      <div class="kal" id="akalG"></div>
+      <p class="msg" style="margin-top:4px">Kliknij dzień, żeby zobaczyć szczegóły. <span class="lg lgz">brak wpisów</span> <span class="lg lgn">nieobecność</span> <span class="lg lgw">niepełny</span></p>
+      <div class="kaf" id="adet"></div>
+      <button class="more" id="alistaBtn" aria-expanded="false">Wszystkie wpisy z miesiąca ▾</button>
+      <div id="alista" class="hide">
+        <p class="msg" id="asum"></p>
+        <div class="scroll"><table><thead><tr><th>Data</th><th>Godz.</th><th>Auto</th><th>Wpis</th><th>Szczegóły</th><th>Foto</th></tr></thead><tbody id="atab"></tbody></table></div>
+      </div>
     </div>
     <p style="margin-top:24px"><button class="out" id="wyloguj2">Wyloguj</button></p>
   </section>
@@ -242,7 +260,7 @@ function login(){
   var p=$("pin").value.trim();if(!/^\d{4}$|^\d{10}$/.test(p)){msg($("lmsg"),"PIN ma 4 cyfry.",1);return}
   $("loginBtn").disabled=true;msg($("lmsg"),"Sprawdzam…");
   run("zaloguj",[p],function(k){PIN=p;me=k;
-    if(k.admin){$("login").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Panel właściciela";$("adzien").value=today();$("amies").value=today().slice(0,7);loadAdm();return}
+    if(k.admin){$("login").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Panel właściciela";loadAdm();return}
     ls("gc_pin",p);ls("gc_me",{pin:p,me:k});wejdz(k)},
   function(e,net){var c=ls("gc_me");
     if(net&&c&&c.pin===p){PIN=p;me=c.me;wejdz(me);return}
@@ -266,58 +284,91 @@ function pokazInst(){var el=$("inst");
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 
 /* ---------- panel właściciela ---------- */
-var adm=[],admPrev=[],kier=[];
+var adm=[],admPrev=[],kier=[],aK=null,aM=today().slice(0,7),aD=null;
+var MIESN=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
 function loadAdm(){
-  var d=$("adzien").value||today(),m=d.slice(0,7);$("akaf").innerHTML='<div class="empty">Wczytuję…</div>';
-  run("kierowcyLista",[PIN],function(l){kier=l||[];
-    run("wszystkie",[PIN,m],function(l2){adm=l2||[];$("amies").value=m;renderKaf();fillKier();renderAdm();
-      var x=new Date(m+"-15T12:00");x.setMonth(x.getMonth()-1);run("wszystkie",[PIN,ymd(x).slice(0,7)],function(l3){admPrev=l3||[];renderKaf()},function(){})},function(e){$("akaf").innerHTML='<div class="empty">Błąd: '+esc(e)+'</div>'})},
-    function(e){$("akaf").innerHTML='<div class="empty">Błąd: '+esc(e)+'</div>'});
+  $("akchips").innerHTML='<div class="empty">Wczytuję…</div>';
+  run("kierowcyLista",[PIN],function(l){kier=l||[];renderChips();if(aK)loadMies()},
+    function(e){$("akchips").innerHTML='<div class="empty">Błąd: '+esc(e)+'</div>'});
+}
+function renderChips(){
+  $("akchips").innerHTML=kier.length?kier.map(function(k){return'<button data-k="'+esc(k.imie)+'"'+(k.imie===aK?' class="on"':'')+'>'+esc(k.imie)+'</button>'}).join(""):'<div class="empty">Brak kierowców.</div>'}
+$("akchips").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;aK=b.dataset.k;aD=null;renderChips();$("akal").classList.remove("hide");loadMies()};
+function przesunM(n){var x=new Date(aM+"-15T12:00");x.setMonth(x.getMonth()+n);aM=ymd(x).slice(0,7);aD=null;loadMies()}
+$("aprev").onclick=function(){przesunM(-1)};$("anext").onclick=function(){przesunM(1)};
+function loadMies(){
+  var y=+aM.slice(0,4),mm=+aM.slice(5,7);$("amiesT").textContent=MIESN[mm-1]+" "+y;
+  $("akalG").innerHTML='<div class="empty" style="grid-column:1/-1">Wczytuję…</div>';$("adet").innerHTML="";$("asumK").innerHTML="";
+  var m=aM;
+  run("wszystkie",[PIN,m],function(l2){if(m!==aM)return;adm=l2||[];renderKal();renderAdm();
+      var x=new Date(m+"-15T12:00");x.setMonth(x.getMonth()-1);run("wszystkie",[PIN,ymd(x).slice(0,7)],function(l3){if(m!==aM)return;admPrev=l3||[];if(aD)renderDet()},function(){})},
+    function(e){$("akalG").innerHTML='<div class="empty" style="grid-column:1/-1">Błąd: '+esc(e)+'</div>'});
 }
 function godz(w){return w&&w.czas?String(w.czas).slice(11,16):""}
 function spalanie(auto,doDnia){
   var t=adm.concat(admPrev).filter(function(w){return w.auto===auto&&(w.typ==="tank"||w.typ==="tank_poza")&&+w.km>0&&w.data<=doDnia}).sort(function(a,b){return +a.km-+b.km});
   for(var i=t.length-1;i>0;i--){var a=t[i],b=t[i-1],d=+a.km-+b.km,l=parseFloat(String(a.litry).replace(",","."));if(l>0&&d>50)return{l100:l/d*100,data:a.data}}
   return null}
-function renderKaf(){
-  var d=$("adzien").value,dz=new Date(d+"T12:00").getDay(),robo=dz!==0&&dz!==6;
-  var html=kier.map(function(k){
-    var de=adm.filter(function(w){return w.kierowca===k.imie&&w.data===d});
-    var nb=adm.filter(function(w){return w.kierowca===k.imie&&w.typ==="nieob"&&w.od<=d&&w["do"]>=d})[0];
-    var by=function(t){return de.filter(function(w){return w.typ===t})};
-    var st=by("start")[0],ko=by("koniec")[0],tr=by("trasowka"),tk=by("tank"),inne=de.filter(function(w){return["uwagi","problem","wydatek","tank_poza","auto"].indexOf(w.typ)>=0});
-    var auto=(by("auto").slice(-1)[0]||{}).auto||k.auto;
-    if(nb)return'<div class="kf"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><p class="msg" style="margin:6px 0 0">'+esc(nb.rodzaj)+' ('+esc(nb.od)+' – '+esc(nb["do"])+')</p></div>';
-    if(!de.length)return'<div class="kf'+(robo?' zle':'')+'"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><p class="msg'+(robo?' err':'')+'" style="margin:6px 0 0">'+(robo?'Brak jakichkolwiek wpisów':'Brak wpisów (weekend)')+'</p></div>';
-    var li=function(ok,t){return'<li class="'+(ok?'ok':'no')+'">'+t+'</li>'};
-    var tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2});
-    var items=li(!!st,st?'Start '+godz(st)+' · '+tys(st.km)+' km':'Brak licznika na start')+
-      li(tr1.length>0,tr1.length?'Trasówka '+tr1.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')}).join(", "):'Brak trasówki')+
-      (tr2.length?li(true,'2. kółko '+tr2.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')}).join(", ")):'')+
-      tk.map(function(t){return li(true,'Tankowanie '+godz(t)+' · '+tys(t.km)+' km'+(t.litry?' · '+esc(t.litry)+' l':''))}).join("")+
-      li(!!ko,ko?'Koniec '+godz(ko)+' · '+tys(ko.km)+' km':'Brak licznika na koniec')+
-      by("deklaracja").slice(-1).map(function(x){return'<li>Deklarowane: <b>'+tys(x.km)+' km</b>'+(st&&ko?' (licznik '+tys(+ko.km-+st.km)+' km)':'')+'</li>'}).join("")+
-      inne.map(function(w){return'<li>'+NAZWA[w.typ]+': '+esc(opis(w))+'</li>'}).join("");
-    var km=st&&ko?(+ko.km-+st.km):null,cz="";
-    if(st&&ko&&st.czas&&ko.czas){var m=(new Date(ko.czas.replace(" ","T"))-new Date(st.czas.replace(" ","T")))/60000;if(m>0)cz=Math.floor(m/60)+" h "+p2(Math.round(m%60))+" min"}
-    var sp=spalanie(auto,d),komplet=st&&ko&&tr1.length;
-    return'<div class="kf'+(komplet?' ok':' zle')+'"><h3>'+esc(k.imie)+' <small>'+esc(auto)+'</small></h3><ul>'+items+'</ul><div class="stat">'+
-      (km!==null?'<span><b>'+tys(km)+'</b> km</span>':'')+(cz?'<span><b>'+cz+'</b> pracy</span>':'')+
-      (sp?'<span>Spalanie: <b>'+sp.l100.toFixed(1).replace(".",",")+'</b> l/100</span>':'')+'</div></div>';
-  }).join("");
-  $("akaf").innerHTML=html||'<div class="empty">Brak kierowców.</div>';
+function dzienK(imie,d){
+  var de=adm.filter(function(w){return w.kierowca===imie&&w.data===d&&w.typ!=="nieob"});
+  var nb=adm.filter(function(w){return w.kierowca===imie&&w.typ==="nieob"&&w.od<=d&&w["do"]>=d})[0];
+  var st=de.filter(function(w){return w.typ==="start"})[0],ko=de.filter(function(w){return w.typ==="koniec"})[0];
+  var tr=de.filter(function(w){return w.typ==="trasowka"});
+  return{de:de,nb:nb,st:st,ko:ko,tr1:tr.filter(function(t){return t.kolko!=2}),tr2:tr.filter(function(t){return t.kolko==2}),km:st&&ko?(+ko.km-+st.km):null}}
+function renderKal(){
+  var y=+aM.slice(0,4),mm=+aM.slice(5,7),first=new Date(y,mm-1,1),dni=new Date(y,mm,0).getDate(),off=(first.getDay()+6)%7,dz=today();
+  var h=["Pn","Wt","Śr","Cz","Pt","So","Nd"].map(function(x){return'<div class="dn">'+x+'</div>'}).join("");
+  for(var i=0;i<off;i++)h+='<div></div>';
+  var sk=0,sd=0,s2=0,sn=0,sb=0;
+  for(var n=1;n<=dni;n++){
+    var d=aM+"-"+p2(n),wd=new Date(y,mm-1,n).getDay(),wk=wd===0||wd===6,fut=d>dz,x=dzienK(aK,d),cls=[],v="";
+    if(x.nb){cls.push("nb");v=esc(String(x.nb.rodzaj||"nieob.").toLowerCase());sn++}
+    else if(x.km!==null){cls.push("km");v=tys(x.km)+" km"+(x.tr2.length?"<br>2 kółka":"");sk+=x.km;sd++;if(x.tr2.length)s2++;if(!x.tr1.length){cls.push("warn");cls.splice(cls.indexOf("km"),1);v+="<br>bez trasówki"}}
+    else if(x.de.length){cls.push("warn");v="niepełny";sd++;if(x.tr2.length)s2++}
+    else if(!wk&&!fut&&d<dz){cls.push("zle");v="brak";sb++}
+    if(wk)cls.push("wk");if(fut)cls.push("fut");if(d===dz)cls.push("dzis");if(d===aD)cls.push("sel");
+    h+='<button data-d="'+d+'" class="'+cls.join(" ")+'" aria-label="'+n+' '+MIESN[mm-1]+'"><span class="n">'+n+'</span><span class="v">'+v+'</span></button>';
+  }
+  $("akalG").innerHTML=h;
+  $("asumK").innerHTML='<span><b>'+sd+'</b> dni pracy</span><span><b>'+tys(sk)+'</b> km</span><span>2. kółka: <b>'+s2+'</b></span>'+(sn?'<span><b>'+sn+'</b> dni nieob.</span>':'')+(sb?'<span style="color:var(--acc)"><b>'+sb+'</b> bez wpisów</span>':'');
 }
-$("adzien").onchange=function(){var d=$("adzien").value;if(d.slice(0,7)!==$("amies").value)loadAdm();else renderKaf()};
+$("akalG").onclick=function(e){var b=e.target.closest("[data-d]");if(!b)return;aD=b.dataset.d;renderKal();renderDet();setTimeout(function(){$("adet").scrollIntoView({behavior:"smooth",block:"start"})},50)};
+function renderDet(){if(!aD||!aK){$("adet").innerHTML="";return}
+  var k=kier.filter(function(z){return z.imie===aK})[0]||{imie:aK,auto:""};$("adet").innerHTML=kafel(k,aD)}
+function kafel(k,d){
+  var dz=new Date(d+"T12:00").getDay(),robo=dz!==0&&dz!==6;
+  var de=adm.filter(function(w){return w.kierowca===k.imie&&w.data===d&&w.typ!=="nieob"});
+  var nb=adm.filter(function(w){return w.kierowca===k.imie&&w.typ==="nieob"&&w.od<=d&&w["do"]>=d})[0];
+  var by=function(t){return de.filter(function(w){return w.typ===t})};
+  var st=by("start")[0],ko=by("koniec")[0],tr=by("trasowka"),tk=by("tank"),inne=de.filter(function(w){return["uwagi","problem","wydatek","tank_poza","auto","karta"].indexOf(w.typ)>=0});
+  var auto=(by("auto").slice(-1)[0]||{}).auto||k.auto,tyt='<h3>'+esc(d)+' <small>'+esc(k.imie)+' · '+esc(auto)+'</small></h3>';
+  var foto=function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">zdjęcie</a>':''};
+  if(nb&&!de.length)return'<div class="kf">'+tyt+'<p class="msg" style="margin:6px 0 0">'+esc(nb.rodzaj)+' ('+esc(nb.od)+' – '+esc(nb["do"])+')'+(nb.uwagi?' · '+esc(nb.uwagi):'')+'</p></div>';
+  if(!de.length)return'<div class="kf'+(robo?' zle':'')+'">'+tyt+'<p class="msg'+(robo?' err':'')+'" style="margin:6px 0 0">'+(robo?'Brak jakichkolwiek wpisów':'Brak wpisów (weekend)')+'</p></div>';
+  var li=function(ok,t){return'<li class="'+(ok?'ok':'no')+'">'+t+'</li>'};
+  var tr1=tr.filter(function(t){return t.kolko!=2}),tr2=tr.filter(function(t){return t.kolko==2});
+  var trl=function(l){return l.map(function(t){return esc(t.nr_tr||"bez nr")+(t.punkty?' ('+t.punkty+' pkt)':'')+(t.przejazd?' '+esc(t.przejazd):'')+(godz(t)?' · '+godz(t):'')+foto(t)}).join(", ")};
+  var items=li(!!st,st?'Start '+godz(st)+' · '+tys(st.km)+' km'+foto(st):'Brak licznika na start')+
+    li(tr1.length>0,tr1.length?'Trasówka '+trl(tr1):'Brak trasówki')+
+    (tr2.length?li(true,'2. kółko '+trl(tr2)):'')+
+    tk.map(function(t){return li(true,'Tankowanie '+godz(t)+' · '+tys(t.km)+' km'+(t.litry?' · '+esc(t.litry)+' l':'')+foto(t))}).join("")+
+    li(!!ko,ko?'Koniec '+godz(ko)+' · '+tys(ko.km)+' km'+foto(ko):'Brak licznika na koniec')+
+    by("deklaracja").slice(-1).map(function(x){return'<li>Deklarowane: <b>'+tys(x.km)+' km</b>'+(st&&ko?' (licznik '+tys(+ko.km-+st.km)+' km)':'')+'</li>'}).join("")+
+    inne.map(function(w){return'<li>'+(NAZWA[w.typ]||esc(w.typ))+': '+esc(opis(w))+foto(w)+'</li>'}).join("")+
+    (nb?'<li>'+esc(nb.rodzaj)+' ('+esc(nb.od)+' – '+esc(nb["do"])+')</li>':'');
+  var km=st&&ko?(+ko.km-+st.km):null,cz="";
+  if(st&&ko&&st.czas&&ko.czas){var m=(new Date(ko.czas.replace(" ","T"))-new Date(st.czas.replace(" ","T")))/60000;if(m>0)cz=Math.floor(m/60)+" h "+p2(Math.round(m%60))+" min"}
+  var sp=spalanie(auto,d),komplet=st&&ko&&tr1.length;
+  return'<div class="kf'+(komplet?' ok':' zle')+'">'+tyt+'<ul>'+items+'</ul><div class="stat">'+
+    (km!==null?'<span><b>'+tys(km)+'</b> km</span>':'')+(cz?'<span><b>'+cz+'</b> pracy</span>':'')+
+    (sp?'<span>Spalanie: <b>'+sp.l100.toFixed(1).replace(".",",")+'</b> l/100</span>':'')+'</div></div>';
+}
 $("alistaBtn").onclick=function(){var o=$("alista").classList.toggle("hide");this.setAttribute("aria-expanded",String(!o));this.textContent=o?"Wszystkie wpisy z miesiąca ▾":"Wszystkie wpisy z miesiąca ▴"};
-function fillKier(){var names={};adm.forEach(function(w){names[w.kierowca]=1});var cur=$("akier").value;
-  $("akier").innerHTML='<option value="">Wszyscy</option>'+Object.keys(names).sort().map(function(n){return'<option>'+esc(n)+'</option>'}).join("");$("akier").value=cur}
-function renderAdm(){var k=$("akier").value;
-  var r=adm.filter(function(w){return!k||w.kierowca===k}).sort(function(a,b){return(a.data+a.kierowca+(a.czas||a.zapisano)).localeCompare(b.data+b.kierowca+(b.czas||b.zapisano))});
-  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(godz(w))+'</td><td>'+esc(w.kierowca)+'</td><td>'+esc(w.auto)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+(w.punkty?' · '+esc(w.punkty)+' pkt':'')+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="empty">Brak wpisów.</td></tr>';
+function renderAdm(){
+  var r=adm.filter(function(w){return w.kierowca===aK}).sort(function(a,b){return(a.data+(a.czas||a.zapisano)).localeCompare(b.data+(b.czas||b.zapisano))});
+  $("atab").innerHTML=r.length?r.map(function(w){var u=/^https:\/\/drive\.google\.com\//.test(w.zdjecie)?w.zdjecie:"";return'<tr><td>'+esc(w.data)+'</td><td>'+esc(godz(w))+'</td><td>'+esc(w.auto)+'</td><td>'+(NAZWA[w.typ]||esc(w.typ))+'</td><td>'+esc(opis(w))+(w.punkty?' · '+esc(w.punkty)+' pkt':'')+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">zobacz</a>':'')+'</td></tr>'}).join(""):'<tr><td colspan="6" class="empty">Brak wpisów.</td></tr>';
   var t=r.filter(function(w){return w.typ==="trasowka"});
   $("asum").textContent=t.length+" trasówek (w tym "+t.filter(function(w){return w.kolko>1}).length+" drugich kółek), "+r.filter(function(w){return w.typ==="tank"}).length+" tankowań, "+r.filter(function(w){return w.typ==="nieob"}).length+" nieobecności.";}
-$("amies").onchange=function(){var m=$("amies").value;run("wszystkie",[PIN,m],function(l){adm=l||[];fillKier();renderAdm()},function(e){$("asum").textContent="Błąd: "+e})};
-$("akier").onchange=renderAdm;
 
 /* ---------- dzień kierowcy ---------- */
 function load(){
